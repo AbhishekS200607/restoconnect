@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoConnect - Chef Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center">
+        <div class="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-md">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900">Chef Dashboard</h2>
+                <p class="mt-2 text-gray-600">Sign in to access kitchen orders</p>
+            </div>
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <input type="email" id="loginEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Email">
+                </div>
+                <div>
+                    <input type="password" id="loginPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Password">
+                </div>
+                <button type="submit" class="w-full bg-orange-600 text-white py-2 px-4 rounded-md hover:bg-orange-700 transition duration-200">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="hidden">
+        <!-- Header -->
+        <header class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-semibold text-gray-900">Kitchen Dashboard</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-sm text-gray-600">
+                            Active Orders: <span id="activeOrderCount" class="font-semibold text-orange-600">0</span>
+                        </div>
+                        <button id="logoutBtn" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Kitchen Board -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- New Orders Column -->
+                <div class="bg-white rounded-lg shadow-md">
+                    <div class="bg-blue-600 text-white px-6 py-4 rounded-t-lg">
+                        <h2 class="text-lg font-semibold flex items-center">
+                            <i data-lucide="clock" class="w-5 h-5 mr-2"></i>
+                            New Orders
+                        </h2>
+                    </div>
+                    <div id="newOrders" class="p-4 space-y-4 min-h-96">
+                        <!-- New orders will be populated here -->
+                    </div>
+                </div>
+
+                <!-- In Progress Orders Column -->
+                <div class="bg-white rounded-lg shadow-md">
+                    <div class="bg-orange-600 text-white px-6 py-4 rounded-t-lg">
+                        <h2 class="text-lg font-semibold flex items-center">
+                            <i data-lucide="chef-hat" class="w-5 h-5 mr-2"></i>
+                            In Progress
+                        </h2>
+                    </div>
+                    <div id="inProgressOrders" class="p-4 space-y-4 min-h-96">
+                        <!-- In progress orders will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let stompClient = null;
+        let orderTimers = {};
+
+        // Authentication
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.role !== 'CHEF') {
+                        alert('Access denied. Chef credentials required.');
+                        return;
+                    }
+                    currentUser = data;
+                    localStorage.setItem('token', data.token);
+                    showDashboard();
+                    connectWebSocket();
+                    loadOrders();
+                } else {
+                    alert('Login failed');
+                }
+            } catch (error) {
+                alert('Login error');
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            location.reload();
+        });
+
+        function showDashboard() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Load Orders
+        async function loadOrders() {
+            try {
+                const response = await fetch('http://localhost:8080/api/chef/orders');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const orders = await response.json();
+                console.log('Loaded orders:', orders);
+                displayOrders(orders);
+                updateActiveOrderCount(orders.length);
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                document.getElementById('newOrders').innerHTML = `<div class="text-center text-red-500 py-8">Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayOrders(orders) {
+            const newOrdersContainer = document.getElementById('newOrders');
+            const inProgressContainer = document.getElementById('inProgressOrders');
+            
+            newOrdersContainer.innerHTML = '';
+            inProgressContainer.innerHTML = '';
+
+            if (orders.length === 0) {
+                newOrdersContainer.innerHTML = '<div class="text-center text-gray-500 py-8">No new orders</div>';
+                inProgressContainer.innerHTML = '<div class="text-center text-gray-500 py-8">No orders in progress</div>';
+                return;
+            }
+
+            orders.forEach(order => {
+                const orderCard = createOrderCard(order);
+                if (order.status === 'PLACED') {
+                    newOrdersContainer.appendChild(orderCard);
+                } else if (order.status === 'PREPARING') {
+                    inProgressContainer.appendChild(orderCard);
+                }
+                startOrderTimer(order.id, order.orderTime);
+            });
+        }
+
+        function createOrderCard(order) {
+            const card = document.createElement('div');
+            card.className = 'border border-gray-200 rounded-lg p-4 bg-gray-50';
+            card.id = `order-${order.id}`;
+
+            const orderTime = new Date(order.orderTime);
+            const timeString = orderTime.toLocaleTimeString();
+
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <h3 class="font-semibold text-lg">Order #${order.id}</h3>
+                        <p class="text-sm text-gray-600">Table ${order.table.tableNumber} • ${timeString}</p>
+                    </div>
+                    <div class="text-right">
+                        <div id="timer-${order.id}" class="text-sm font-mono bg-gray-200 px-2 py-1 rounded">00:00</div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="font-medium mb-2">Items:</h4>
+                    <div class="space-y-1">
+                        ${order.orderItems ? order.orderItems.map(item => `
+                            <div class="flex justify-between text-sm">
+                                <span>${item.menuItem.name} x${item.quantity}</span>
+                                <span class="text-gray-600">${item.menuItem.prepTimeMinutes}min</span>
+                            </div>
+                        `).join('') : '<div class="text-sm text-gray-500">Loading items...</div>'}
+                    </div>
+                </div>
+
+                ${order.specialRequests ? `
+                    <div class="mb-4 p-2 bg-yellow-100 border border-yellow-300 rounded">
+                        <h4 class="font-medium text-yellow-800 mb-1">Special Requests:</h4>
+                        <p class="text-sm text-yellow-700">${order.specialRequests}</p>
+                    </div>
+                ` : ''}
+
+                <div class="flex space-x-2">
+                    ${order.status === 'PLACED' ? `
+                        <button onclick="updateOrderStatus(${order.id}, 'PREPARING')" 
+                                class="flex-1 bg-orange-600 text-white py-2 px-4 rounded-md hover:bg-orange-700 transition duration-200">
+                            Start Cooking
+                        </button>
+                    ` : ''}
+                    ${order.status === 'PREPARING' ? `
+                        <button onclick="updateOrderStatus(${order.id}, 'READY')" 
+                                class="flex-1 bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition duration-200">
+                            Order Ready
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+
+            return card;
+        }
+
+        function startOrderTimer(orderId, orderTime) {
+            const startTime = new Date(orderTime);
+            const timerElement = document.getElementById(`timer-${orderId}`);
+            
+            if (!timerElement) return;
+
+            orderTimers[orderId] = setInterval(() => {
+                const now = new Date();
+                const elapsed = Math.floor((now - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                
+                const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                timerElement.textContent = timeString;
+                
+                // Change color based on time elapsed
+                if (elapsed > 1800) { // 30 minutes
+                    timerElement.className = 'text-sm font-mono bg-red-200 text-red-800 px-2 py-1 rounded';
+                } else if (elapsed > 900) { // 15 minutes
+                    timerElement.className = 'text-sm font-mono bg-yellow-200 text-yellow-800 px-2 py-1 rounded';
+                } else {
+                    timerElement.className = 'text-sm font-mono bg-gray-200 px-2 py-1 rounded';
+                }
+            }, 1000);
+        }
+
+        function stopOrderTimer(orderId) {
+            if (orderTimers[orderId]) {
+                clearInterval(orderTimers[orderId]);
+                delete orderTimers[orderId];
+            }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            try {
+                const response = await fetch(`http://localhost:8080/api/chef/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                if (response.ok) {
+                    const orderCard = document.getElementById(`order-${orderId}`);
+                    if (orderCard) {
+                        if (status === 'READY') {
+                            // Remove the order card with animation
+                            orderCard.style.transition = 'opacity 0.3s ease-out';
+                            orderCard.style.opacity = '0';
+                            setTimeout(() => {
+                                orderCard.remove();
+                                stopOrderTimer(orderId);
+                                loadOrders(); // Refresh to update counts
+                            }, 300);
+                        } else {
+                            // Move to in progress
+                            loadOrders();
+                        }
+                    }
+                } else {
+                    alert('Failed to update order status');
+                }
+            } catch (error) {
+                alert('Error updating order status');
+            }
+        }
+
+        function updateActiveOrderCount(count) {
+            document.getElementById('activeOrderCount').textContent = count;
+        }
+
+        // WebSocket
+        function connectWebSocket() {
+            const socket = new SockJS('/ws');
+            stompClient = Stomp.over(socket);
+            
+            stompClient.connect({}, () => {
+                // Subscribe to new orders
+                stompClient.subscribe('/topic/chef/orders', (message) => {
+                    const order = JSON.parse(message.body);
+                    addNewOrderToBoard(order);
+                });
+            });
+        }
+
+        function addNewOrderToBoard(order) {
+            const newOrdersContainer = document.getElementById('newOrders');
+            
+            // Remove "no orders" message if present
+            if (newOrdersContainer.innerHTML.includes('No new orders')) {
+                newOrdersContainer.innerHTML = '';
+            }
+
+            const orderCard = createOrderCard(order);
+            
+            // Add with animation
+            orderCard.style.opacity = '0';
+            orderCard.style.transform = 'translateY(-20px)';
+            newOrdersContainer.insertBefore(orderCard, newOrdersContainer.firstChild);
+            
+            setTimeout(() => {
+                orderCard.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+                orderCard.style.opacity = '1';
+                orderCard.style.transform = 'translateY(0)';
+            }, 100);
+
+            startOrderTimer(order.id, order.orderTime);
+            
+            // Update active order count
+            const currentCount = parseInt(document.getElementById('activeOrderCount').textContent);
+            updateActiveOrderCount(currentCount + 1);
+
+            // Play notification sound (optional)
+            playNotificationSound();
+        }
+
+        function playNotificationSound() {
+            // Create a simple beep sound
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Initialize - bypass login for testing
+        showDashboard();
+        loadOrders();
+
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Test Order</title>
+</head>
+<body>
+    <h1>Create Test Order</h1>
+    <button onclick="createTestOrder()">Create Test Order</button>
+    <button onclick="checkOrders()">Check Orders</button>
+    <div id="result"></div>
+
+    <script>
+        async function createTestOrder() {
+            try {
+                const response = await fetch('http://localhost:8080/api/orders/test', {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                document.getElementById('result').innerHTML = `<h3>Test Order Created:</h3><pre>${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+
+        async function checkOrders() {
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/orders');
+                const orders = await response.json();
+                document.getElementById('result').innerHTML = `<h3>All Orders:</h3><pre>${JSON.stringify(orders, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

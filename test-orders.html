@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Orders</title>
+</head>
+<body>
+    <h1>Order Test</h1>
+    <button onclick="testAdminOrders()">Test Admin Orders</button>
+    <button onclick="testChefOrders()">Test Chef Orders</button>
+    <button onclick="createTestOrder()">Create Test Order</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAdminOrders() {
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/orders');
+                const orders = await response.json();
+                document.getElementById('result').innerHTML = `<h3>Admin Orders:</h3><pre>${JSON.stringify(orders, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+
+        async function testChefOrders() {
+            try {
+                const response = await fetch('http://localhost:8080/api/chef/orders');
+                const orders = await response.json();
+                document.getElementById('result').innerHTML = `<h3>Chef Orders:</h3><pre>${JSON.stringify(orders, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+
+        async function createTestOrder() {
+            try {
+                const response = await fetch('http://localhost:8080/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tableId: 1,
+                        items: [{ menuItemId: 1, quantity: 2 }],
+                        specialRequests: 'Test order'
+                    })
+                });
+                const result = await response.text();
+                document.getElementById('result').innerHTML = `<h3>Create Order Result:</h3><pre>${result}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

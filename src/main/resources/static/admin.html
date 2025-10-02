@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoConnect - Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center">
+        <div class="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-md">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900">Admin Dashboard</h2>
+                <p class="mt-2 text-gray-600">Sign in to manage restaurant</p>
+            </div>
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <input type="email" id="loginEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Email">
+                </div>
+                <div>
+                    <input type="password" id="loginPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Password">
+                </div>
+                <button type="submit" class="w-full bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700 transition duration-200">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="hidden">
+        <div class="flex h-screen bg-gray-100">
+            <!-- Sidebar -->
+            <div class="w-64 bg-white shadow-md">
+                <div class="p-6">
+                    <h1 class="text-xl font-semibold text-gray-900">Admin Panel</h1>
+                </div>
+                <nav class="mt-6">
+                    <a href="#" id="dashboardNav" class="flex items-center px-6 py-3 text-purple-600 bg-purple-50 border-r-2 border-purple-600">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" id="usersNav" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="users" class="w-5 h-5 mr-3"></i>
+                        Users
+                    </a>
+                    <a href="#" id="customersNav" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="user-check" class="w-5 h-5 mr-3"></i>
+                        Customers
+                    </a>
+                    <a href="#" id="tablesNav" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="table" class="w-5 h-5 mr-3"></i>
+                        Tables
+                    </a>
+                    <a href="#" id="menuNav" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="utensils" class="w-5 h-5 mr-3"></i>
+                        Menu
+                    </a>
+                    <a href="#" id="ordersNav" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i>
+                        Orders
+                    </a>
+                    <a href="#" id="feedbackNav" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="message-circle" class="w-5 h-5 mr-3"></i>
+                        Feedback
+                    </a>
+                    <a href="#" id="platinumNav" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                        <i data-lucide="crown" class="w-5 h-5 mr-3"></i>
+                        Platinum Cards
+                    </a>
+                </nav>
+                <div class="absolute bottom-0 w-64 p-6">
+                    <button id="logoutBtn" class="w-full bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700">Logout</button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 overflow-auto">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Dashboard Overview</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-blue-100 rounded-lg">
+                                    <i data-lucide="users" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total Users</p>
+                                    <p id="totalUsers" class="text-2xl font-semibold text-gray-900">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-green-100 rounded-lg">
+                                    <i data-lucide="table" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total Tables</p>
+                                    <p id="totalTables" class="text-2xl font-semibold text-gray-900">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-orange-100 rounded-lg">
+                                    <i data-lucide="shopping-cart" class="w-6 h-6 text-orange-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Today's Orders</p>
+                                    <p id="todaysOrders" class="text-2xl font-semibold text-gray-900">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-purple-100 rounded-lg">
+                                    <i data-lucide="indian-rupee" class="w-6 h-6 text-purple-600"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Today's Revenue</p>
+                                    <p id="todaysRevenue" class="text-2xl font-semibold text-gray-900">₹0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Page -->
+                <div id="usersPage" class="p-8 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">User Management</h2>
+                        <button id="addUserBtn" class="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700">Add User</button>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tables Page -->
+                <div id="tablesPage" class="p-8 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Table Management</h2>
+                        <button id="addTableBtn" class="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700">Add Table</button>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Table Number</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Capacity</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablesTableBody" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Menu Page -->
+                <div id="menuPage" class="p-8 hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Menu Management</h2>
+                        <button id="addMenuItemBtn" class="bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700">Add Menu Item</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="menuItemsGrid">
+                    </div>
+                </div>
+
+                <!-- Orders Page -->
+                <div id="ordersPage" class="p-8 hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Order Management</h2>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Table</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Total</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Feedback Page -->
+                <div id="feedbackPage" class="p-8 hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Customer Feedback</h2>
+                    <div class="space-y-4" id="feedbackList">
+                    </div>
+                </div>
+                
+                <!-- Customers Page -->
+                <div id="customersPage" class="p-8 hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Customer Analytics</h2>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Orders</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Revenue</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tier</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Platinum Cards Page -->
+                <div id="platinumPage" class="p-8 hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Platinum Card Holders</h2>
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Card Number</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Points</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="platinumTableBody" class="bg-white divide-y divide-gray-200">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit Forms -->
+    <div id="modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center">
+        <div class="bg-white rounded-lg p-6 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-lg font-semibold"></h3>
+                <button id="closeModal" class="text-gray-400 hover:text-gray-600">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentEditId = null;
+
+        // Authentication
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.role !== 'ADMIN') {
+                        alert('Access denied. Admin credentials required.');
+                        return;
+                    }
+                    currentUser = data;
+                    localStorage.setItem('token', data.token);
+                    showDashboard();
+                    loadDashboardData();
+                } else {
+                    alert('Login failed');
+                }
+            } catch (error) {
+                alert('Login error');
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            location.reload();
+        });
+
+        function showDashboard() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // Navigation
+        const navItems = ['dashboard', 'users', 'customers', 'tables', 'menu', 'orders', 'feedback', 'platinum'];
+        navItems.forEach(item => {
+            document.getElementById(`${item}Nav`).addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(item);
+            });
+        });
+
+        function showPage(page) {
+            // Hide all pages
+            navItems.forEach(item => {
+                document.getElementById(`${item}Page`).classList.add('hidden');
+                document.getElementById(`${item}Nav`).classList.remove('text-purple-600', 'bg-purple-50', 'border-r-2', 'border-purple-600');
+                document.getElementById(`${item}Nav`).classList.add('text-gray-600');
+            });
+
+            // Show selected page
+            document.getElementById(`${page}Page`).classList.remove('hidden');
+            document.getElementById(`${page}Nav`).classList.remove('text-gray-600');
+            document.getElementById(`${page}Nav`).classList.add('text-purple-600', 'bg-purple-50', 'border-r-2', 'border-purple-600');
+
+            // Load data for the page
+            switch(page) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'customers':
+                    loadCustomers();
+                    break;
+                case 'tables':
+                    loadTables();
+                    break;
+                case 'menu':
+                    loadMenuItems();
+                    break;
+                case 'orders':
+                    loadOrders();
+                    break;
+                case 'feedback':
+                    loadFeedback();
+                    break;
+                case 'platinum':
+                    loadPlatinumCards();
+                    break;
+            }
+        }
+
+        // Dashboard
+        async function loadDashboardData() {
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/dashboard', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const data = await response.json();
+                
+                document.getElementById('totalUsers').textContent = data.totalUsers;
+                document.getElementById('totalTables').textContent = data.totalTables;
+                document.getElementById('todaysOrders').textContent = data.todaysOrders;
+                document.getElementById('todaysRevenue').textContent = `₹${data.todaysRevenue}`;
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        // Users Management
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const users = await response.json();
+                displayUsers(users);
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        }
+
+        function displayUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${user.fullName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${user.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${user.role}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editUser(${user.id})" class="text-indigo-600 hover:text-indigo-900 mr-2">Edit</button>
+                        <button onclick="deleteUser(${user.id})" class="text-red-600 hover:text-red-900">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        document.getElementById('addUserBtn').addEventListener('click', () => {
+            showUserModal();
+        });
+
+        document.getElementById('addTableBtn').addEventListener('click', () => {
+            showTableModal();
+        });
+
+        document.getElementById('addMenuItemBtn').addEventListener('click', () => {
+            showMenuItemModal();
+        });
+
+        function showUserModal(user = null) {
+            currentEditId = user ? user.id : null;
+            document.getElementById('modalTitle').textContent = user ? 'Edit User' : 'Add User';
+            document.getElementById('modalContent').innerHTML = `
+                <form id="userForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="userFullName" value="${user ? user.fullName : ''}" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="userEmail" value="${user ? user.email : ''}" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="userPassword" ${!user ? 'required' : ''} class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Role</label>
+                        <select id="userRole" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                            <option value="USER" ${user && user.role === 'USER' ? 'selected' : ''}>User</option>
+                            <option value="CHEF" ${user && user.role === 'CHEF' ? 'selected' : ''}>Chef</option>
+                            <option value="ADMIN" ${user && user.role === 'ADMIN' ? 'selected' : ''}>Admin</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" id="cancelBtn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700">Save</button>
+                    </div>
+                </form>
+            `;
+            
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+            
+            document.getElementById('userForm').addEventListener('submit', saveUser);
+            document.getElementById('cancelBtn').addEventListener('click', closeModal);
+        }
+
+        async function saveUser(e) {
+            e.preventDefault();
+            const userData = {
+                fullName: document.getElementById('userFullName').value,
+                email: document.getElementById('userEmail').value,
+                password: document.getElementById('userPassword').value,
+                role: document.getElementById('userRole').value
+            };
+
+            try {
+                const url = currentEditId ? `/api/admin/users/${currentEditId}` : '/api/admin/users';
+                const method = currentEditId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                if (response.ok) {
+                    closeModal();
+                    loadUsers();
+                } else {
+                    alert('Failed to save user');
+                }
+            } catch (error) {
+                alert('Error saving user');
+            }
+        }
+
+        async function editUser(id) {
+            try {
+                const response = await fetch('/api/admin/users', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const users = await response.json();
+                const user = users.find(u => u.id === id);
+                if (user) {
+                    showUserModal(user);
+                }
+            } catch (error) {
+                console.error('Error loading user:', error);
+            }
+        }
+
+        async function deleteUser(id) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                try {
+                    const response = await fetch(`/api/admin/users/${id}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                    });
+
+                    if (response.ok) {
+                        loadUsers();
+                    } else {
+                        alert('Failed to delete user');
+                    }
+                } catch (error) {
+                    alert('Error deleting user');
+                }
+            }
+        }
+
+        // Tables Management
+        async function loadTables() {
+            try {
+                const response = await fetch('/api/admin/tables', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const tables = await response.json();
+                displayTables(tables);
+            } catch (error) {
+                console.error('Error loading tables:', error);
+            }
+        }
+
+        function showTableModal(table = null) {
+            currentEditId = table ? table.id : null;
+            document.getElementById('modalTitle').textContent = table ? 'Edit Table' : 'Add Table';
+            document.getElementById('modalContent').innerHTML = `
+                <form id="tableForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Table Number</label>
+                        <input type="number" id="tableNumber" value="${table ? table.tableNumber : ''}" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Capacity</label>
+                        <input type="number" id="tableCapacity" value="${table ? table.capacity : ''}" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Status</label>
+                        <select id="tableStatus" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                            <option value="AVAILABLE" ${table && table.status === 'AVAILABLE' ? 'selected' : ''}>Available</option>
+                            <option value="BOOKED" ${table && table.status === 'BOOKED' ? 'selected' : ''}>Booked</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" id="cancelBtn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700">Save</button>
+                    </div>
+                </form>
+            `;
+            
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+            
+            document.getElementById('tableForm').addEventListener('submit', saveTable);
+            document.getElementById('cancelBtn').addEventListener('click', closeModal);
+        }
+
+        async function saveTable(e) {
+            e.preventDefault();
+            const tableData = {
+                tableNumber: parseInt(document.getElementById('tableNumber').value),
+                capacity: parseInt(document.getElementById('tableCapacity').value),
+                status: document.getElementById('tableStatus').value
+            };
+
+            try {
+                const url = currentEditId ? `/api/admin/tables/${currentEditId}` : '/api/admin/tables';
+                const method = currentEditId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify(tableData)
+                });
+
+                if (response.ok) {
+                    closeModal();
+                    loadTables();
+                } else {
+                    alert('Failed to save table');
+                }
+            } catch (error) {
+                alert('Error saving table');
+            }
+        }
+
+        async function editTable(id) {
+            try {
+                const response = await fetch('/api/admin/tables', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const tables = await response.json();
+                const table = tables.find(t => t.id === id);
+                if (table) {
+                    showTableModal(table);
+                }
+            } catch (error) {
+                console.error('Error loading table:', error);
+            }
+        }
+
+        async function deleteTable(id) {
+            if (confirm('Are you sure you want to delete this table?')) {
+                try {
+                    const response = await fetch(`/api/admin/tables/${id}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                    });
+
+                    if (response.ok) {
+                        loadTables();
+                    } else {
+                        alert('Failed to delete table');
+                    }
+                } catch (error) {
+                    alert('Error deleting table');
+                }
+            }
+        }
+
+        function displayTables(tables) {
+            const tbody = document.getElementById('tablesTableBody');
+            tbody.innerHTML = '';
+
+            tables.forEach(table => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${table.tableNumber}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${table.capacity}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${table.status === 'AVAILABLE' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                            ${table.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editTable(${table.id})" class="text-indigo-600 hover:text-indigo-900 mr-2">Edit</button>
+                        <button onclick="deleteTable(${table.id})" class="text-red-600 hover:text-red-900">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Menu Items Management
+        async function loadMenuItems() {
+            try {
+                const response = await fetch('/api/admin/menu', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const menuItems = await response.json();
+                displayMenuItems(menuItems);
+            } catch (error) {
+                console.error('Error loading menu items:', error);
+            }
+        }
+
+        function displayMenuItems(menuItems) {
+            const grid = document.getElementById('menuItemsGrid');
+            grid.innerHTML = '';
+
+            menuItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-md overflow-hidden';
+                card.innerHTML = `
+                    <img src="${item.imageUrl || 'https://via.placeholder.com/300x200'}" alt="${item.name}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">${item.name}</h3>
+                        <p class="text-gray-600 text-sm mb-2">${item.description}</p>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-lg font-bold text-green-600">₹${item.price}</span>
+                            <span class="text-sm text-gray-500">${item.prepTimeMinutes} min</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <button onclick="editMenuItem(${item.id})" class="text-indigo-600 hover:text-indigo-900">Edit</button>
+                            <button onclick="deleteMenuItem(${item.id})" class="text-red-600 hover:text-red-900">Delete</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showMenuItemModal(menuItem = null) {
+            currentEditId = menuItem ? menuItem.id : null;
+            document.getElementById('modalTitle').textContent = menuItem ? 'Edit Menu Item' : 'Add Menu Item';
+            document.getElementById('modalContent').innerHTML = `
+                <form id="menuItemForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Name</label>
+                        <input type="text" id="menuItemName" value="${menuItem ? menuItem.name : ''}" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Description</label>
+                        <textarea id="menuItemDescription" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">${menuItem ? menuItem.description : ''}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Price (₹)</label>
+                        <input type="number" step="0.01" id="menuItemPrice" value="${menuItem ? menuItem.price : ''}" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Category</label>
+                        <select id="menuItemCategory" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                            <option value="APPETIZER" ${menuItem && menuItem.category === 'APPETIZER' ? 'selected' : ''}>Appetizer</option>
+                            <option value="MAIN_COURSE" ${menuItem && menuItem.category === 'MAIN_COURSE' ? 'selected' : ''}>Main Course</option>
+                            <option value="DESSERT" ${menuItem && menuItem.category === 'DESSERT' ? 'selected' : ''}>Dessert</option>
+                            <option value="BEVERAGE" ${menuItem && menuItem.category === 'BEVERAGE' ? 'selected' : ''}>Beverage</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Image URL</label>
+                        <input type="url" id="menuItemImageUrl" value="${menuItem ? menuItem.imageUrl || '' : ''}" class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Prep Time (minutes)</label>
+                        <input type="number" id="menuItemPrepTime" value="${menuItem ? menuItem.prepTimeMinutes : ''}" required class="mt-1 block w-full border border-gray-300 rounded-md px-3 py-2">
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" id="cancelBtn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700">Save</button>
+                    </div>
+                </form>
+            `;
+            
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+            
+            document.getElementById('menuItemForm').addEventListener('submit', saveMenuItem);
+            document.getElementById('cancelBtn').addEventListener('click', closeModal);
+        }
+
+        async function saveMenuItem(e) {
+            e.preventDefault();
+            const menuItemData = {
+                name: document.getElementById('menuItemName').value,
+                description: document.getElementById('menuItemDescription').value,
+                price: parseFloat(document.getElementById('menuItemPrice').value),
+                category: document.getElementById('menuItemCategory').value,
+                imageUrl: document.getElementById('menuItemImageUrl').value,
+                prepTimeMinutes: parseInt(document.getElementById('menuItemPrepTime').value)
+            };
+
+            try {
+                const url = currentEditId ? `/api/admin/menu/${currentEditId}` : '/api/admin/menu';
+                const method = currentEditId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify(menuItemData)
+                });
+
+                if (response.ok) {
+                    closeModal();
+                    loadMenuItems();
+                } else {
+                    alert('Failed to save menu item');
+                }
+            } catch (error) {
+                alert('Error saving menu item');
+            }
+        }
+
+        async function editMenuItem(id) {
+            try {
+                const response = await fetch('/api/admin/menu', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const menuItems = await response.json();
+                const menuItem = menuItems.find(m => m.id === id);
+                if (menuItem) {
+                    showMenuItemModal(menuItem);
+                }
+            } catch (error) {
+                console.error('Error loading menu item:', error);
+            }
+        }
+
+        async function deleteMenuItem(id) {
+            if (confirm('Are you sure you want to delete this menu item?')) {
+                try {
+                    const response = await fetch(`/api/admin/menu/${id}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                    });
+
+                    if (response.ok) {
+                        loadMenuItems();
+                    } else {
+                        alert('Failed to delete menu item');
+                    }
+                } catch (error) {
+                    alert('Error deleting menu item');
+                }
+            }
+        }
+
+        // Orders Management
+        async function loadOrders() {
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/orders');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const orders = await response.json();
+                displayOrders(orders);
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                // Fallback to localStorage data
+                const customerOrders = JSON.parse(localStorage.getItem('customerOrders') || '{}');
+                const allOrders = [];
+                
+                console.log('Loading orders from localStorage:', customerOrders);
+                
+                Object.keys(customerOrders).forEach(email => {
+                    const orders = customerOrders[email];
+                    orders.forEach(order => {
+                        // Use the actual stored user data dynamically
+                        const actualUser = order.user || {};
+                        allOrders.push({
+                            id: order.id,
+                            user: {
+                                fullName: actualUser.fullName || order.customerName || 'Unknown',
+                                email: actualUser.email || email
+                            },
+                            table: { tableNumber: 8 },
+                            totalPrice: order.total,
+                            status: order.status || 'COMPLETED',
+                            orderTime: order.date
+                        });
+                    });
+                });
+                
+                console.log('Processed orders for display:', allOrders);
+                
+                if (allOrders.length === 0) {
+                    document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="6" class="text-center text-gray-500 py-4">No orders found</td></tr>`;
+                } else {
+                    displayOrders(allOrders);
+                }
+            }
+        }
+
+        function displayOrders(orders) {
+            const tbody = document.getElementById('ordersTableBody');
+            tbody.innerHTML = '';
+
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                const orderTime = new Date(order.orderTime).toLocaleString();
+                
+                // Ensure we use the correct user information
+                const userName = order.user?.fullName || order.customerName || 'Unknown Customer';
+                const userEmail = order.user?.email || 'unknown@example.com';
+                
+                console.log('Displaying order:', order.id, 'for user:', userName, userEmail);
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#${order.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 hover:text-blue-800 cursor-pointer" onclick="showCustomerDetails('${userEmail}', '${userName}')">${userName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.table.tableNumber}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹${order.totalPrice}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                            ${order.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${orderTime}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Feedback Management
+        async function loadFeedback() {
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/feedback', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const feedback = await response.json();
+                console.log('Loaded feedback:', feedback);
+                displayFeedback(feedback);
+            } catch (error) {
+                console.error('Error loading feedback:', error);
+                // Load feedback from localStorage as fallback
+                const storedFeedback = JSON.parse(localStorage.getItem('customerFeedback') || '[]');
+                displayFeedback(storedFeedback);
+            }
+        }
+
+        function displayFeedback(feedback) {
+            const container = document.getElementById('feedbackList');
+            container.innerHTML = '';
+
+            if (feedback.length === 0) {
+                container.innerHTML = '<div class="text-center text-gray-500 py-8">No feedback found</div>';
+                return;
+            }
+
+            feedback.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-lg shadow-md p-6';
+                const timestamp = new Date(item.timestamp).toLocaleString();
+                
+                // Use actual user data dynamically
+                const actualUser = item.user || {};
+                const userName = actualUser.fullName || 'Anonymous';
+                const userEmail = actualUser.email || 'unknown@example.com';
+                
+                console.log('Displaying feedback from user:', userName, userEmail);
+                
+                const serviceStars = item.serviceRating ? 
+                    Array.from({length: 5}, (_, i) => 
+                        `<span class="text-yellow-400">${i < item.serviceRating ? '★' : '☆'}</span>`
+                    ).join('') : 'N/A';
+                    
+                const foodStars = item.foodRating ? 
+                    Array.from({length: 5}, (_, i) => 
+                        `<span class="text-yellow-400">${i < item.foodRating ? '★' : '☆'}</span>`
+                    ).join('') : 'N/A';
+                    
+                const overallStars = Array.from({length: 5}, (_, i) => 
+                    `<span class="text-yellow-400">${i < item.rating ? '★' : '☆'}</span>`
+                ).join('');
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-semibold">${userName}</h3>
+                        <div class="text-right">
+                            <div class="text-sm text-gray-600">Overall: ${overallStars}</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <span class="text-sm font-medium text-gray-700">Service:</span>
+                            <div>${serviceStars}</div>
+                        </div>
+                        <div>
+                            <span class="text-sm font-medium text-gray-700">Food:</span>
+                            <div>${foodStars}</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-2">${item.comment || 'No comment provided'}</p>
+                    <p class="text-sm text-gray-500">${timestamp}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Modal functions
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+
+        // Platinum Cards Management
+        function loadPlatinumCards() {
+            // Simulate loading platinum card holders from localStorage
+            const platinumUsers = [];
+            
+            // Check all users in localStorage for Platinum tier
+            const allUsers = JSON.parse(localStorage.getItem('allUsers') || '[]');
+            const userFeedbacks = JSON.parse(localStorage.getItem('userFeedbacks') || '{}');
+            
+            // Add mock platinum users
+            const mockUsers = [
+                {
+                    fullName: 'John Doe',
+                    email: 'john@example.com',
+                    cardNumber: '5432 1234 5678 9012',
+                    points: 70,
+                    tier: 'Silver'
+                },
+                {
+                    fullName: 'Premium Customer',
+                    email: 'premium@example.com', 
+                    cardNumber: '5432 9876 5432 1098',
+                    points: 1200,
+                    tier: 'Platinum'
+                }
+            ];
+            
+            displayPlatinumCards(mockUsers);
+        }
+        
+        function displayPlatinumCards(users) {
+            const tbody = document.getElementById('platinumTableBody');
+            tbody.innerHTML = '';
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-gray-500 py-4">No platinum card holders found</td></tr>';
+                return;
+            }
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                const statusClass = user.tier === 'Platinum' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${user.fullName}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${user.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">${user.cardNumber}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${user.points} pts</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                            ${user.tier}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Function to add new order to customer data
+        function addCustomerOrder(customerEmail, orderData) {
+            const customerOrders = JSON.parse(localStorage.getItem('customerOrders') || '{}');
+            if (!customerOrders[customerEmail]) {
+                customerOrders[customerEmail] = [];
+            }
+            customerOrders[customerEmail].push(orderData);
+            localStorage.setItem('customerOrders', JSON.stringify(customerOrders));
+            
+            // Refresh customers page if currently viewing it
+            const currentPage = document.querySelector('[id$="Page"]:not(.hidden)');
+            if (currentPage && currentPage.id === 'customersPage') {
+                loadCustomers();
+            }
+        }
+        
+        // Auto-refresh customers data when localStorage changes
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'customerOrders') {
+                const currentPage = document.querySelector('[id$="Page"]:not(.hidden)');
+                if (currentPage && currentPage.id === 'customersPage') {
+                    loadCustomers();
+                }
+            }
+        });
+        
+        // Periodic refresh for same-window updates
+        setInterval(() => {
+            const currentPage = document.querySelector('[id$="Page"]:not(.hidden)');
+            if (currentPage && currentPage.id === 'customersPage') {
+                loadCustomers();
+            } else if (currentPage && currentPage.id === 'feedbackPage') {
+                loadFeedback();
+            }
+        }, 5000);
+        
+        // Initialize - bypass login for testing
+        showDashboard();
+        loadDashboardData();
+        loadCustomers();
+
+        // Customers Management
+        async function loadCustomers() {
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/customers', {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                const customers = await response.json();
+                displayCustomers(customers);
+            } catch (error) {
+                console.error('Error loading customers:', error);
+                // Fallback to localStorage data using new analytics structure
+                const customerAnalytics = JSON.parse(localStorage.getItem('customerAnalytics') || '{}');
+                const customers = [];
+                
+                // Convert analytics data to display format
+                Object.keys(customerAnalytics).forEach(email => {
+                    const analytics = customerAnalytics[email];
+                    customers.push({
+                        name: analytics.name,
+                        email: email,
+                        orders: analytics.orders,
+                        revenue: analytics.revenue,
+                        tier: analytics.tier
+                    });
+                });
+                
+                // If no analytics data, read from actual order data
+                if (customers.length === 0) {
+                    const customerOrders = JSON.parse(localStorage.getItem('customerOrders') || '{}');
+                    Object.keys(customerOrders).forEach(email => {
+                        const orders = customerOrders[email];
+                        if (orders.length > 0) {
+                            const totalRevenue = orders.reduce((sum, order) => sum + (order.total || 0), 0);
+                            const userName = orders[0].user?.fullName || orders[0].customerName || 'Unknown';
+                            customers.push({
+                                name: userName,
+                                email: email,
+                                orders: orders.length,
+                                revenue: totalRevenue,
+                                tier: 'Bronze' // Default tier
+                            });
+                        }
+                    });
+                }
+                
+                displayCustomers(customers);
+            }
+        }
+        
+        function displayCustomers(customers) {
+            const tbody = document.getElementById('customersTableBody');
+            tbody.innerHTML = '';
+            
+            customers.forEach(customer => {
+                const row = document.createElement('tr');
+                const tierClass = customer.tier === 'Platinum' ? 'bg-purple-100 text-purple-800' : 
+                                 customer.tier === 'Gold' ? 'bg-yellow-100 text-yellow-800' :
+                                 customer.tier === 'Silver' ? 'bg-gray-100 text-gray-800' : 'bg-orange-100 text-orange-800';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 hover:text-blue-800 cursor-pointer" onclick="showCustomerDetails('${customer.email}', '${customer.name}')">${customer.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${customer.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${customer.orders}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹${customer.revenue}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${tierClass}">
+                            ${customer.tier}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Customer Details Modal
+        async function showCustomerDetails(email, fullName) {
+            try {
+                const response = await fetch(`http://localhost:8080/api/admin/customers/${email}/orders`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+                });
+                let orders = await response.json();
+                
+                // If no orders from backend, use mock data
+                if (!orders || orders.length === 0) {
+                    orders = [
+                        { id: 1, totalPrice: 450, paymentMethod: 'Credit Card', orderTime: '2024-01-15T10:30:00', status: 'Completed' },
+                        { id: 2, totalPrice: 320, paymentMethod: 'UPI Payment', orderTime: '2024-01-10T14:20:00', status: 'Completed' },
+                        { id: 3, totalPrice: 680, paymentMethod: 'Platinum Card', orderTime: '2024-01-05T19:45:00', status: 'Completed' }
+                    ];
+                }
+                
+                const totalOrders = orders.length;
+                const totalRevenue = orders.reduce((sum, order) => sum + (order.totalPrice || order.total || 0), 0);
+                const avgOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+                
+                document.getElementById('modalTitle').textContent = `Customer Details - ${fullName}`;
+                document.getElementById('modalContent').innerHTML = `
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-blue-600">${totalOrders}</div>
+                                <div class="text-sm text-gray-600">Total Orders</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-green-600">₹${totalRevenue}</div>
+                                <div class="text-sm text-gray-600">Total Revenue</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <div class="text-xl font-bold text-purple-600">₹${avgOrderValue.toFixed(2)}</div>
+                            <div class="text-sm text-gray-600">Average Order Value</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-3">Recent Orders</h4>
+                            <div class="space-y-2 max-h-40 overflow-y-auto">
+                                ${orders.map(order => {
+                                    const orderDate = order.orderTime ? new Date(order.orderTime).toLocaleDateString() : (order.date || 'N/A');
+                                    const orderPrice = order.totalPrice || order.total || 0;
+                                    const paymentMethod = order.paymentMethod || 'Unknown';
+                                    return `
+                                        <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                            <div>
+                                                <span class="font-medium">#${order.id}</span>
+                                                <span class="text-sm text-gray-500 ml-2">${orderDate}</span>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="font-semibold">₹${orderPrice}</div>
+                                                <div class="text-xs text-gray-500">${paymentMethod}</div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button onclick="closeModal()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700">Close</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('modal').classList.remove('hidden');
+                document.getElementById('modal').classList.add('flex');
+            } catch (error) {
+                console.error('Error loading customer details:', error);
+                // Fallback to localStorage
+                const customerOrders = JSON.parse(localStorage.getItem('customerOrders') || '{}');
+                const orders = customerOrders[email] || [
+                    { id: 1, total: 450, paymentMethod: 'Credit Card', date: '2024-01-15', status: 'Completed' },
+                    { id: 2, total: 320, paymentMethod: 'UPI Payment', date: '2024-01-10', status: 'Completed' },
+                    { id: 3, total: 680, paymentMethod: 'Platinum Card', date: '2024-01-05', status: 'Completed' }
+                ];
+                
+                const totalOrders = orders.length;
+                const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+                const avgOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+                
+                document.getElementById('modalTitle').textContent = `Customer Details - ${fullName}`;
+                document.getElementById('modalContent').innerHTML = `
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-blue-600">${totalOrders}</div>
+                                <div class="text-sm text-gray-600">Total Orders</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-green-600">₹${totalRevenue}</div>
+                                <div class="text-sm text-gray-600">Total Revenue</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <div class="text-xl font-bold text-purple-600">₹${avgOrderValue.toFixed(2)}</div>
+                            <div class="text-sm text-gray-600">Average Order Value</div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-3">Recent Orders</h4>
+                            <div class="space-y-2 max-h-40 overflow-y-auto">
+                                ${orders.map(order => `
+                                    <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                        <div>
+                                            <span class="font-medium">#${order.id}</span>
+                                            <span class="text-sm text-gray-500 ml-2">${order.date}</span>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="font-semibold">₹${order.total}</div>
+                                            <div class="text-xs text-gray-500">${order.paymentMethod}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button onclick="closeModal()" class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700">Close</button>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('modal').classList.remove('hidden');
+                document.getElementById('modal').classList.add('flex');
+            }
+        }
+
+        // Initialize Lucide icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

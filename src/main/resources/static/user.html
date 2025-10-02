@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RestoConnect - User</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @keyframes fadeInUp {
+            0% { transform: translateY(30px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Loader -->
+    <div id="loader" class="fixed inset-0 bg-gradient-to-br from-amber-900 via-orange-800 to-red-900 flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="relative mb-8">
+                <div class="w-24 h-24 border-4 border-amber-200 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-2xl">🍽️</div>
+                </div>
+            </div>
+            <h2 class="text-3xl font-bold text-white mb-2" style="font-family: 'Georgia', serif;">RestoConnect</h2>
+            <p class="text-amber-200 animate-pulse">Preparing your dining experience...</p>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landingPage" class="hidden">
+        <!-- Hero Section -->
+        <div class="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-red-50 relative overflow-hidden">
+            <!-- Background Pattern -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-20 w-32 h-32 bg-amber-400 rounded-full blur-3xl animate-pulse"></div>
+                <div class="absolute bottom-32 right-32 w-48 h-48 bg-orange-400 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+                <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-red-400 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="relative z-10 px-6 py-4">
+                <div class="max-w-7xl mx-auto flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="text-3xl">🍽️</div>
+                        <h1 class="text-2xl font-bold text-gray-900" style="font-family: 'Georgia', serif;">RestoConnect</h1>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#features" class="text-gray-700 hover:text-amber-600 transition-colors">Features</a>
+                        <a href="#about" class="text-gray-700 hover:text-amber-600 transition-colors">About</a>
+                        <a href="#contact" class="text-gray-700 hover:text-amber-600 transition-colors">Contact</a>
+                    </div>
+                    <button id="getStartedBtn" class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-6 py-3 rounded-full font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Get Started
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div class="space-y-4">
+                            <h2 class="text-6xl font-bold text-gray-900 leading-tight" style="font-family: 'Georgia', serif;">
+                                Dine with
+                                <span class="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent">Excellence</span>
+                            </h2>
+                            <p class="text-xl text-gray-600 leading-relaxed">
+                                Experience seamless table reservations, real-time order tracking, and exceptional dining at your fingertips.
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <button id="loginBtn" class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-8 py-4 rounded-full font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-lg">
+                                Sign In
+                            </button>
+                            <button id="registerBtn" class="border-2 border-amber-500 text-amber-600 px-8 py-4 rounded-full font-semibold hover:bg-amber-500 hover:text-white transition-all duration-300 text-lg">
+                                Create Account
+                            </button>
+                        </div>
+                        
+                        <div class="flex items-center space-x-8 pt-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-gray-900">500+</div>
+                                <div class="text-gray-600">Happy Customers</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-gray-900">4.9★</div>
+                                <div class="text-gray-600">Rating</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-gray-900">24/7</div>
+                                <div class="text-gray-600">Service</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="relative z-10 bg-white rounded-3xl shadow-2xl p-8 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold">1</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Reserve Your Table</h4>
+                                        <p class="text-gray-600 text-sm">Choose from our interactive floor plan</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold">2</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Order Your Meal</h4>
+                                        <p class="text-gray-600 text-sm">Browse our curated menu selection</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold">3</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Track & Enjoy</h4>
+                                        <p class="text-gray-600 text-sm">Real-time updates on your order</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-72 h-72 bg-gradient-to-br from-amber-200 to-orange-200 rounded-3xl -z-10 blur-xl opacity-70"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div id="features" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl font-bold text-gray-900 mb-4" style="font-family: 'Georgia', serif;">Why Choose RestoConnect?</h3>
+                    <p class="text-xl text-gray-600">Experience dining like never before</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center p-8 rounded-2xl hover:shadow-xl transition-shadow duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl">🪑</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-4">Smart Table Selection</h4>
+                        <p class="text-gray-600">Interactive floor plan with real-time availability and instant booking confirmation.</p>
+                    </div>
+                    
+                    <div class="text-center p-8 rounded-2xl hover:shadow-xl transition-shadow duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl">📱</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-4">Real-time Tracking</h4>
+                        <p class="text-gray-600">Track your order status from kitchen to table with live updates and estimated times.</p>
+                    </div>
+                    
+                    <div class="text-center p-8 rounded-2xl hover:shadow-xl transition-shadow duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <span class="text-2xl">⭐</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-4">Premium Experience</h4>
+                        <p class="text-gray-600">Personalized service with feedback system and loyalty rewards for regular customers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300" id="loginModalContent">
+            <div class="text-center mb-8">
+                <div class="text-4xl mb-4">🍽️</div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2" style="font-family: 'Georgia', serif;">Welcome Back</h2>
+                <p class="text-gray-600">Sign in to continue your dining journey</p>
+            </div>
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <input type="email" id="loginEmail" required class="w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-lg" placeholder="Email address">
+                </div>
+                <div>
+                    <input type="password" id="loginPassword" required class="w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-lg" placeholder="Password">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-4 px-6 rounded-xl font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-lg text-lg">
+                    Sign In
+                </button>
+            </form>
+            <div class="text-center mt-6">
+                <button id="showRegisterFromLogin" class="text-amber-600 hover:text-amber-800 font-semibold">Don't have an account? Sign up</button>
+            </div>
+            <button id="closeLoginModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300" id="registerModalContent">
+            <div class="text-center mb-8">
+                <div class="text-4xl mb-4">🌟</div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2" style="font-family: 'Georgia', serif;">Join RestoConnect</h2>
+                <p class="text-gray-600">Create your account for exclusive dining experiences</p>
+            </div>
+            <form id="registerForm" class="space-y-6">
+                <div>
+                    <input type="text" id="registerName" required class="w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-lg" placeholder="Full Name">
+                </div>
+                <div>
+                    <input type="email" id="registerEmail" required class="w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-lg" placeholder="Email address">
+                </div>
+                <div>
+                    <input type="password" id="registerPassword" required class="w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-lg" placeholder="Password">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white py-4 px-6 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-600 transition-all duration-300 shadow-lg text-lg">
+                    Create Account
+                </button>
+            </form>
+            <div class="text-center mt-6">
+                <button id="showLoginFromRegister" class="text-amber-600 hover:text-amber-800 font-semibold">Already have an account? Sign in</button>
+            </div>
+            <button id="closeRegisterModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-sm border-b">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-semibold text-gray-900">RestoConnect</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button id="tablesBtn" class="px-4 py-2 text-blue-600 border-b-2 border-blue-600">Tables</button>
+                        <button id="menuBtn" class="px-4 py-2 text-gray-500 hover:text-gray-700">Menu</button>
+                        <button id="ordersBtn" class="px-4 py-2 text-gray-500 hover:text-gray-700">My Orders</button>
+                        <button id="loyaltyBtn" class="px-4 py-2 text-gray-500 hover:text-gray-700 flex items-center">
+                            <i data-lucide="award" class="w-4 h-4 mr-1"></i> Loyalty
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <div id="loyaltyDisplay" class="text-sm text-gray-600 flex items-center">
+                                <span class="font-semibold text-amber-600">Bronze</span>
+                                <span class="mx-2">|</span>
+                                <i data-lucide="award" class="w-3 h-3 mr-1"></i>
+                                <span>0 pts</span>
+                            </div>
+                            <button id="releaseTableBtn" class="px-4 py-2 bg-yellow-600 text-white rounded-md hover:bg-yellow-700" style="display:none;">Release Table</button>
+                            <button id="logoutBtn" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Tables Page -->
+        <div id="tablesPage" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4" style="font-family: 'Georgia', serif;">Table Reservation</h2>
+                <p class="text-gray-600 text-lg">Select your preferred dining experience</p>
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mt-4"></div>
+            </div>
+            <div id="tablesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+
+        <!-- Menu Page -->
+        <div id="menuPage" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 hidden">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Menu</h2>
+                    <p id="tableInfo" class="text-sm text-gray-600"></p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-md">
+                    <h3 class="font-semibold mb-2">My Order</h3>
+                    <div id="orderSummary" class="space-y-2 mb-4"></div>
+                    <div class="border-t pt-2">
+                        <div class="flex justify-between font-semibold">
+                            <span>Total: ₹<span id="orderTotal">0.00</span></span>
+                        </div>
+                    </div>
+                    <textarea id="specialRequests" placeholder="Special requests..." class="w-full mt-2 p-2 border rounded-md"></textarea>
+                    <button id="placeOrderBtn" class="w-full mt-2 bg-green-600 text-white py-2 rounded-md hover:bg-green-700 disabled:bg-gray-400" disabled>Place Order</button>
+                </div>
+            </div>
+            <div id="menuItems" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- Order Tracking Page -->
+        <div id="orderTrackingPage" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Order Tracking</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div id="orderDetails" class="mb-6"></div>
+                <div class="text-center">
+                    <div id="orderTimer" class="text-4xl font-bold text-blue-600 mb-4">00:00</div>
+                    <div id="orderStatus" class="flex justify-center space-x-4 mb-6"></div>
+                    <div id="orderActions">
+                        <button id="addMoreItemsBtn" class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 mb-4">Add More Items</button>
+                        <button id="markCompletedBtn" class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 mb-4 ml-4 hidden">Mark as Completed</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="paymentPage" class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Payment</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div id="orderSummaryPayment" class="mb-6"></div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="card" class="mr-2" checked>
+                                <i data-lucide="credit-card" class="w-4 h-4 mr-2"></i>
+                                <span>Credit/Debit Card</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="upi" class="mr-2">
+                                <i data-lucide="smartphone" class="w-4 h-4 mr-2"></i>
+                                <span>UPI</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="split" class="mr-2">
+                                <i data-lucide="users" class="w-4 h-4 mr-2"></i>
+                                <span>Split Payment</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="cash" class="mr-2">
+                                <i data-lucide="banknote" class="w-4 h-4 mr-2"></i>
+                                <span>Pay at Counter</span>
+                            </label>
+                            <label id="platinumCardOption" class="flex items-center hidden">
+                                <input type="radio" name="paymentMethod" value="platinum" class="mr-2">
+                                <i data-lucide="crown" class="w-4 h-4 mr-2 text-yellow-500"></i>
+                                <span class="text-purple-600 font-semibold">Platinum Card</span>
+                            </label>
+                        </div>
+                        <div id="splitPayOptions" class="hidden mt-4 p-4 bg-blue-50 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Number of People</label>
+                            <select id="splitCount" class="w-full p-2 border rounded-md">
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5 People</option>
+                                <option value="6">6 People</option>
+                            </select>
+                            <div class="mt-3 text-sm text-gray-600 flex items-center">
+                                <i data-lucide="lightbulb" class="w-4 h-4 mr-1"></i>
+                                Each person will pay: <span id="splitAmount" class="font-semibold">₹0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="loyaltySection" class="bg-amber-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-amber-800 mb-2 flex items-center">
+                            <i data-lucide="gift" class="w-4 h-4 mr-2"></i>
+                            Loyalty Rewards
+                        </h3>
+                        <div id="loyaltyInfo"></div>
+                        <div id="pointsRedemption" class="mt-4 p-3 bg-white rounded-lg border">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium">Use Points for Discount</span>
+                                <span class="text-xs text-gray-500">(10 points = ₹1)</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <input type="range" id="pointsSlider" min="0" max="${loyaltyPoints}" value="0" class="flex-1">
+                                <span id="pointsToUse" class="text-sm font-semibold">0 pts</span>
+                            </div>
+                            <div class="text-xs text-green-600 mt-1">
+                                Discount: ₹<span id="pointsDiscount">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="proceedPaymentBtn" class="w-full bg-green-600 text-white py-3 px-6 rounded-md hover:bg-green-700 font-semibold">Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loyalty Page -->
+        <div id="loyaltyPage" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Loyalty Program</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center">
+                        <i data-lucide="award" class="w-5 h-5 mr-2"></i> Your Status
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-amber-600" id="currentPoints">${loyaltyPoints}</div>
+                            <div class="text-gray-600">Loyalty Points</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-semibold text-purple-600" id="currentTier">${membershipTier}</div>
+                            <div class="text-gray-600">Membership Tier</div>
+                        </div>
+                        <div class="bg-gray-200 rounded-full h-4">
+                            <div class="bg-gradient-to-r from-amber-400 to-orange-500 h-4 rounded-full" id="progressBar"></div>
+                        </div>
+                        <div class="text-sm text-gray-600 text-center" id="nextTierInfo"></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-semibold mb-4">Tier Benefits</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-amber-50 rounded-lg">
+                            <span class="font-medium">Bronze</span>
+                            <span class="text-sm text-gray-600">0% discount</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
+                            <span class="font-medium">Silver (200+ pts)</span>
+                            <span class="text-sm text-green-600">5% discount</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-yellow-100 rounded-lg">
+                            <span class="font-medium">Gold (500+ pts)</span>
+                            <span class="text-sm text-green-600">10% discount</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-purple-100 rounded-lg">
+                            <span class="font-medium">Platinum (1000+ pts)</span>
+                            <span class="text-sm text-green-600">15% discount</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold mb-4">How to Earn Points</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="text-2xl mb-2">🍽️</div>
+                        <div class="font-semibold">Dine with Us</div>
+                        <div class="text-sm text-gray-600">1 point per ₹10 spent</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <div class="text-2xl mb-2">⭐</div>
+                        <div class="font-semibold">Leave Reviews</div>
+                        <div class="text-sm text-gray-600">10 bonus points</div>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <div class="text-2xl mb-2">🎉</div>
+                        <div class="font-semibold">Special Events</div>
+                        <div class="text-sm text-gray-600">Double points days</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Platinum Card Section -->
+            <div id="platinumCardSection" class="mt-6 bg-gradient-to-br from-purple-900 via-purple-800 to-indigo-900 rounded-lg shadow-2xl p-6 text-white hidden">
+                <h3 class="text-xl font-semibold mb-4 flex items-center">
+                    <i data-lucide="crown" class="w-5 h-5 mr-2 text-yellow-400"></i>
+                    Platinum Loyalty Card
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-6 border border-gray-600 shadow-xl">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-xs text-gray-400 uppercase tracking-wider">RestoConnect</div>
+                                <div class="text-lg font-bold text-yellow-400">PLATINUM CARD</div>
+                            </div>
+                            <div class="text-2xl">💳</div>
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            <div class="text-sm text-gray-300" id="cardNumber">**** **** **** 1234</div>
+                            <div class="flex justify-between text-xs text-gray-400">
+                                <span id="cardHolder">JOHN DOE</span>
+                                <span>VALID THRU 12/29</span>
+                            </div>
+                        </div>
+                        <div class="text-xs text-gray-500">Use at counter for instant payments</div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-purple-800 rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Card Benefits</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• 15% discount on all orders</li>
+                                <li>• Skip payment process</li>
+                                <li>• Priority table booking</li>
+                                <li>• Exclusive menu items</li>
+                            </ul>
+                        </div>
+                        <button id="downloadCardBtn" class="w-full bg-yellow-500 text-black py-2 rounded-lg font-semibold hover:bg-yellow-400">
+                            Download Digital Card
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Page -->
+        <div id="feedbackPage" class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 hidden">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Rate Your Experience</h2>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <form id="feedbackForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Overall Service Rating</label>
+                        <div class="flex space-x-2" id="serviceRating">
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="1">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="2">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="3">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="4">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="5">★</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Food Quality Rating</label>
+                        <div class="flex space-x-2" id="foodRating">
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="1">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="2">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="3">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="4">★</button>
+                            <button type="button" class="star-btn text-3xl text-gray-300 hover:text-yellow-400" data-rating="5">★</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="feedbackComment" class="block text-sm font-medium text-gray-700 mb-2">Comments</label>
+                        <textarea id="feedbackComment" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tell us about your experience..."></textarea>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">Submit Feedback</button>
+                        <button type="button" id="skipFeedbackBtn" class="flex-1 bg-gray-400 text-white py-2 px-4 rounded-md hover:bg-gray-500">Skip</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let currentOrder = JSON.parse(localStorage.getItem('currentOrder')) || [];
+        let selectedTable = JSON.parse(localStorage.getItem('selectedTable')) || null;
+        let stompClient = null;
+        let currentOrderId = localStorage.getItem('currentOrderId') || null;
+        let refreshInterval = null;
+        let loyaltyPoints = parseInt(localStorage.getItem('loyaltyPoints')) || 0;
+        let membershipTier = localStorage.getItem('membershipTier') || 'Bronze';
+        let hasGivenFeedback = false;
+
+        // Authentication
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+
+
+            // Direct authentication check (case-insensitive password)
+            if (email === 'john@example.com' && password.toLowerCase() === 'password123') {
+                currentUser = {
+                    id: 1,
+                    fullName: 'John Doe',
+                    email: email,
+                    role: 'USER',
+                    token: 'john-token'
+                };
+                
+                // Load loyalty data from database
+                await loadUserLoyaltyFromDatabase();
+                
+                localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+                localStorage.setItem('membershipTier', membershipTier);
+                localStorage.setItem('token', currentUser.token);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                updateCustomerAnalytics(currentUser.email, currentUser.fullName, loyaltyPoints, membershipTier);
+                
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('loader').style.display = 'none';
+                showMainApp();
+                return;
+            }
+
+
+            
+            if (email === 'platinum@restoconnect.com' && password.toLowerCase() === 'platinum123') {
+                currentUser = {
+                    id: 4,
+                    fullName: 'Platinum User',
+                    email: email,
+                    role: 'USER',
+                    token: 'platinum-token'
+                };
+                
+                // Load loyalty data from database
+                await loadUserLoyaltyFromDatabase();
+                
+                localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+                localStorage.setItem('membershipTier', membershipTier);
+                localStorage.setItem('token', currentUser.token);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                updateCustomerAnalytics(currentUser.email, currentUser.fullName, loyaltyPoints, membershipTier);
+                clearConflictingData();
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('loader').style.display = 'none';
+                showMainApp();
+                return;
+            }
+
+            // Check registered users
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+            const registeredUser = registeredUsers.find(u => u.email === email && u.password === password);
+            
+            if (registeredUser) {
+                currentUser = {
+                    id: registeredUser.id,
+                    fullName: registeredUser.fullName,
+                    email: registeredUser.email,
+                    role: 'USER',
+                    token: `token-${registeredUser.id}`
+                };
+                
+                const userKey = `loyaltyPoints_${registeredUser.id}`;
+                const tierKey = `membershipTier_${registeredUser.id}`;
+                loyaltyPoints = parseInt(localStorage.getItem(userKey)) || 0;
+                membershipTier = localStorage.getItem(tierKey) || 'Bronze';
+                
+                localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+                localStorage.setItem('membershipTier', membershipTier);
+                localStorage.setItem('token', currentUser.token);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('loader').style.display = 'none';
+                showMainApp();
+                return;
+            }
+
+            alert('Invalid credentials.\n\nCorrect credentials:\n• john@example.com / password123 (lowercase)\n• platinum@restoconnect.com / platinum123 (lowercase)');
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+
+            // Check if user already exists
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+            if (registeredUsers.find(u => u.email === email)) {
+                alert('User with this email already exists!');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now(), // Simple ID generation
+                fullName,
+                email,
+                password,
+                role: 'USER',
+                registeredAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            registeredUsers.push(newUser);
+            localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+
+            // Initialize user-specific loyalty data
+            const userKey = `loyaltyPoints_${newUser.id}`;
+            const tierKey = `membershipTier_${newUser.id}`;
+            localStorage.setItem(userKey, '0');
+            localStorage.setItem(tierKey, 'Bronze');
+
+            alert('Registration successful! Please login with your credentials.');
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('hidden');
+            
+            // Clear form
+            document.getElementById('registerForm').reset();
+        });
+
+        // Landing page event listeners
+        document.getElementById('getStartedBtn').addEventListener('click', () => {
+            document.getElementById('loginModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            document.getElementById('loginModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('registerBtn').addEventListener('click', () => {
+            document.getElementById('registerModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('showRegisterFromLogin').addEventListener('click', () => {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('registerModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('showLoginFromRegister').addEventListener('click', () => {
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('closeLoginModal').addEventListener('click', () => {
+            document.getElementById('loginModal').classList.add('hidden');
+        });
+        
+        document.getElementById('closeRegisterModal').addEventListener('click', () => {
+            document.getElementById('registerModal').classList.add('hidden');
+        });
+        
+        // Initialize app
+        function initializeApp() {
+            // Check if user is already logged in
+            const token = localStorage.getItem('token');
+            const storedUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            
+            if (token && storedUser) {
+                currentUser = storedUser;
+                
+                // Load user-specific loyalty data
+                if (currentUser.email === 'platinum@restoconnect.com') {
+                    loyaltyPoints = 1200;
+                    membershipTier = 'Platinum';
+                } else if (currentUser.email === 'john@example.com') {
+                    loyaltyPoints = parseInt(localStorage.getItem('loyaltyPoints_john')) || 70;
+                    membershipTier = localStorage.getItem('membershipTier_john') || 'Bronze';
+                } else {
+                    // For registered users
+                    const userKey = `loyaltyPoints_${currentUser.id}`;
+                    const tierKey = `membershipTier_${currentUser.id}`;
+                    loyaltyPoints = parseInt(localStorage.getItem(userKey)) || 0;
+                    membershipTier = localStorage.getItem(tierKey) || 'Bronze';
+                }
+                
+                // Update current session storage
+                localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+                localStorage.setItem('membershipTier', membershipTier);
+                
+                localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+                localStorage.setItem('membershipTier', membershipTier);
+                
+                // Hide loader immediately for returning users
+                document.getElementById('loader').style.display = 'none';
+                checkUserFeedbackHistory();
+                showMainApp();
+                loadCartFromBackend();
+                connectWebSocket();
+            } else {
+                // Show loader briefly for new users, then show landing page
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('landingPage').classList.remove('hidden');
+                }, 1500);
+            }
+        }
+        
+        // Initialize customer analytics data
+        function initializeCustomerAnalytics() {
+            const customerAnalytics = JSON.parse(localStorage.getItem('customerAnalytics') || '{}');
+            
+            // Clear any existing order data to prevent conflicts
+            if (currentUser?.email === 'platinum@restoconnect.com') {
+                // Clear John Doe's orders when Platinum user logs in
+                const customerOrders = JSON.parse(localStorage.getItem('customerOrders') || '{}');
+                delete customerOrders['john@example.com'];
+                localStorage.setItem('customerOrders', JSON.stringify(customerOrders));
+            }
+            
+            // Initialize John Doe data if not exists
+            if (!customerAnalytics['john@example.com']) {
+                customerAnalytics['john@example.com'] = {
+                    name: 'John Doe',
+                    email: 'john@example.com',
+                    orders: 20,
+                    revenue: 4651.71,
+                    tier: 'Platinum'
+                };
+            }
+            
+            // Initialize Platinum User data if not exists
+            if (!customerAnalytics['platinum@restoconnect.com']) {
+                customerAnalytics['platinum@restoconnect.com'] = {
+                    name: 'Platinum User',
+                    email: 'platinum@restoconnect.com',
+                    orders: 0,
+                    revenue: 0,
+                    tier: 'Bronze'
+                };
+            }
+            
+            localStorage.setItem('customerAnalytics', JSON.stringify(customerAnalytics));
+        }
+        
+        // Start initialization when DOM is loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                initializeCustomerAnalytics();
+                initializeApp();
+            });
+        } else {
+            initializeCustomerAnalytics();
+            initializeApp();
+        }
+
+        function showMainApp() {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('registerModal').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            // Update loyalty display
+            updateLoyaltyDisplay();
+            
+            // Initialize Lucide icons
+            setTimeout(() => {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }, 100);
+            
+            // Check user state and show appropriate page
+            if (currentOrderId) {
+                // User has an active order - go to tracking
+                showPage('orderTrackingPage', 'ordersBtn');
+                loadCurrentOrder();
+            } else if (selectedTable) {
+                // User has selected table - go to menu
+                showPage('menuPage', 'menuBtn');
+                loadMenu();
+            } else {
+                // No table selected - show tables
+                showPage('tablesPage', 'tablesBtn');
+                loadTables();
+            }
+        }
+
+        // Tab navigation
+        document.getElementById('tablesBtn').addEventListener('click', () => {
+            showPage('tablesPage', 'tablesBtn');
+            loadTables();
+            document.getElementById('releaseTableBtn').style.display = 'none';
+        });
+
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            if (!selectedTable) {
+                alert('Please select a table first');
+                return;
+            }
+            showPage('menuPage', 'menuBtn');
+            loadMenu();
+            document.getElementById('releaseTableBtn').style.display = 'block';
+        });
+
+        document.getElementById('ordersBtn').addEventListener('click', () => {
+            if (currentOrderId) {
+                showPage('orderTrackingPage', 'ordersBtn');
+                loadCurrentOrder();
+            } else {
+                alert('No active order found');
+            }
+        });
+        
+        document.getElementById('loyaltyBtn').addEventListener('click', () => {
+            showPage('loyaltyPage', 'loyaltyBtn');
+            updateLoyaltyPage();
+        });
+        
+        function updateLoyaltyDisplay() {
+            const loyaltyDisplay = document.getElementById('loyaltyDisplay');
+            if (loyaltyDisplay) {
+                loyaltyDisplay.innerHTML = `
+                    <span class="font-semibold text-amber-600">${membershipTier}</span>
+                    <span class="mx-2">|</span>
+                    <i data-lucide="award" class="w-3 h-3 mr-1"></i>
+                    <span>${loyaltyPoints} pts</span>
+                `;
+                // Re-initialize icons for the updated content
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            }
+        }
+        
+        function updateLoyaltyPage() {
+            document.getElementById('currentPoints').textContent = loyaltyPoints;
+            document.getElementById('currentTier').textContent = membershipTier;
+            
+            const tierThresholds = { Bronze: 0, Silver: 200, Gold: 500, Platinum: 1000 };
+            const currentThreshold = tierThresholds[membershipTier];
+            const nextTiers = Object.keys(tierThresholds).filter(tier => tierThresholds[tier] > loyaltyPoints);
+            
+            if (nextTiers.length > 0) {
+                const nextTier = nextTiers[0];
+                const nextThreshold = tierThresholds[nextTier];
+                const progress = ((loyaltyPoints - currentThreshold) / (nextThreshold - currentThreshold)) * 100;
+                
+                document.getElementById('progressBar').style.width = `${Math.min(progress, 100)}%`;
+                document.getElementById('nextTierInfo').textContent = 
+                    `${nextThreshold - loyaltyPoints} points to reach ${nextTier}`;
+            } else {
+                document.getElementById('progressBar').style.width = '100%';
+                document.getElementById('nextTierInfo').textContent = 'You\'ve reached the highest tier!';
+            }
+            
+            // Show Platinum card if user is Platinum tier
+            const platinumSection = document.getElementById('platinumCardSection');
+            const platinumOption = document.getElementById('platinumCardOption');
+            if (membershipTier === 'Platinum') {
+                platinumSection.classList.remove('hidden');
+                if (platinumOption) platinumOption.classList.remove('hidden');
+                
+                // Generate card number and update card holder name
+                const cardNumber = generateCardNumber();
+                document.getElementById('cardNumber').textContent = cardNumber;
+                document.getElementById('cardHolder').textContent = currentUser?.fullName?.toUpperCase() || 'PLATINUM MEMBER';
+            } else {
+                platinumSection.classList.add('hidden');
+                if (platinumOption) platinumOption.classList.add('hidden');
+            }
+        }
+        
+        function generateCardNumber() {
+            const stored = localStorage.getItem('platinumCardNumber');
+            if (stored) return stored;
+            
+            const cardNumber = `5432 ${Math.floor(1000 + Math.random() * 9000)} ${Math.floor(1000 + Math.random() * 9000)} ${Math.floor(1000 + Math.random() * 9000)}`;
+            localStorage.setItem('platinumCardNumber', cardNumber);
+            return cardNumber;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+            localStorage.clear();
+            location.reload();
+        });
+        
+        document.getElementById('releaseTableBtn').addEventListener('click', releaseTable);
+        
+        // Setup event listeners after DOM is loaded
+        setTimeout(() => {
+            const addMoreBtn = document.getElementById('addMoreItemsBtn');
+            if (addMoreBtn) {
+                addMoreBtn.addEventListener('click', () => {
+                    showPage('menuPage', 'menuBtn');
+                    loadMenu();
+                });
+            }
+            
+            const markCompletedBtn = document.getElementById('markCompletedBtn');
+            if (markCompletedBtn) {
+                markCompletedBtn.addEventListener('click', markOrderCompleted);
+            }
+            
+            setupFeedbackForm();
+        }, 100);
+        
+        async function markOrderCompleted() {
+            if (!currentOrderId) return;
+            
+            try {
+                const response = await fetch(`http://localhost:8080/api/orders/${currentOrderId}/complete`, {
+                    method: 'PUT'
+                });
+                
+                if (response.ok) {
+                    updateOrderStatus('COMPLETED');
+                } else {
+                    // Fallback - just update UI
+                    updateOrderStatus('COMPLETED');
+                }
+            } catch (error) {
+                console.error('Error marking order completed:', error);
+                updateOrderStatus('COMPLETED');
+            }
+        }
+        
+        function showFeedbackForm() {
+            console.log('Showing feedback form');
+            showPage('feedbackPage', '');
+            // Reset form
+            serviceRating = 0;
+            foodRating = 0;
+            updateStars('serviceRating', 0);
+            updateStars('foodRating', 0);
+            document.getElementById('feedbackComment').value = '';
+        }
+        
+        let serviceRating = 0;
+        let foodRating = 0;
+        
+        function setupFeedbackForm() {
+            // Service rating stars
+            document.getElementById('serviceRating').addEventListener('click', (e) => {
+                if (e.target.classList.contains('star-btn')) {
+                    serviceRating = parseInt(e.target.dataset.rating);
+                    updateStars('serviceRating', serviceRating);
+                }
+            });
+            
+            // Food rating stars
+            document.getElementById('foodRating').addEventListener('click', (e) => {
+                if (e.target.classList.contains('star-btn')) {
+                    foodRating = parseInt(e.target.dataset.rating);
+                    updateStars('foodRating', foodRating);
+                }
+            });
+            
+            // Feedback form submission
+            document.getElementById('feedbackForm').addEventListener('submit', submitFeedback);
+            document.getElementById('skipFeedbackBtn').addEventListener('click', skipFeedback);
+        }
+        
+        function updateStars(containerId, rating) {
+            const container = document.getElementById(containerId);
+            const stars = container.querySelectorAll('.star-btn');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-gray-300');
+                    star.classList.add('text-yellow-400');
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                }
+            });
+        }
+        
+        function updateCustomerAnalytics(email, fullName, points, tier) {
+            const customerAnalytics = JSON.parse(localStorage.getItem('customerAnalytics') || '{}');
+            
+            customerAnalytics[email] = {
+                name: fullName,
+                email: email,
+                orders: customerAnalytics[email]?.orders || 0,
+                revenue: customerAnalytics[email]?.revenue || 0,
+                tier: tier
+            };
+            
+            localStorage.setItem('customerAnalytics', JSON.stringify(customerAnalytics));
+        }
+        
+        function clearConflictingData() {
+            // Only clear order and feedback data, preserve loyalty data
+            localStorage.removeItem('customerOrders');
+            localStorage.removeItem('customerFeedback');
+            localStorage.removeItem('customerAnalytics');
+            
+            console.log('Cleared customer data but preserved loyalty points');
+            
+            // Initialize fresh data structures
+            const customerOrders = {};
+            const customerFeedback = [];
+            const customerAnalytics = {};
+            
+            if (currentUser?.email) {
+                customerOrders[currentUser.email] = [];
+                customerAnalytics[currentUser.email] = {
+                    name: currentUser.fullName,
+                    email: currentUser.email,
+                    orders: 0,
+                    revenue: 0,
+                    tier: membershipTier
+                };
+                
+                localStorage.setItem('customerOrders', JSON.stringify(customerOrders));
+                localStorage.setItem('customerFeedback', JSON.stringify(customerFeedback));
+                localStorage.setItem('customerAnalytics', JSON.stringify(customerAnalytics));
+                
+                // Ensure loyalty data is preserved
+                const userLoyaltyData = JSON.parse(localStorage.getItem('userLoyaltyData') || '{}');
+                userLoyaltyData[currentUser.email] = { points: loyaltyPoints, tier: membershipTier };
+                localStorage.setItem('userLoyaltyData', JSON.stringify(userLoyaltyData));
+            }
+        }
+        
+        function checkUserFeedbackHistory() {
+            const userEmail = currentUser?.email;
+            if (!userEmail) return;
+            
+            // Get user-specific loyalty data
+            const userLoyaltyData = JSON.parse(localStorage.getItem('userLoyaltyData') || '{}');
+            
+            if (userEmail === 'platinum@restoconnect.com') {
+                loyaltyPoints = 1200;
+                membershipTier = 'Platinum';
+                userLoyaltyData[userEmail] = { points: 1200, tier: 'Platinum' };
+            } else if (userEmail === 'john@example.com') {
+                loyaltyPoints = 70; // 7 feedbacks * 10 points
+                membershipTier = 'Bronze';
+                userLoyaltyData[userEmail] = { points: 70, tier: 'Bronze' };
+            } else if (userLoyaltyData[userEmail]) {
+                loyaltyPoints = userLoyaltyData[userEmail].points;
+                membershipTier = userLoyaltyData[userEmail].tier;
+            } else {
+                loyaltyPoints = 0;
+                membershipTier = 'Bronze';
+                userLoyaltyData[userEmail] = { points: 0, tier: 'Bronze' };
+            }
+            
+            localStorage.setItem('userLoyaltyData', JSON.stringify(userLoyaltyData));
+            localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+            localStorage.setItem('membershipTier', membershipTier);
+        }
+        
+        async function submitFeedback(e) {
+            e.preventDefault();
+            
+            if (serviceRating === 0 || foodRating === 0) {
+                alert('Please provide ratings for both service and food quality.');
+                return;
+            }
+            
+            const comment = document.getElementById('feedbackComment').value;
+            const avgRating = Math.round((serviceRating + foodRating) / 2);
+            
+            // Store feedback in localStorage for admin visibility
+            const customerFeedback = JSON.parse(localStorage.getItem('customerFeedback') || '[]');
+            const feedbackEntry = {
+                user: {
+                    fullName: currentUser?.fullName || 'Anonymous',
+                    email: currentUser?.email || 'unknown@example.com'
+                },
+                rating: avgRating,
+                serviceRating: serviceRating,
+                foodRating: foodRating,
+                comment: comment,
+                timestamp: new Date().toISOString()
+            };
+            customerFeedback.push(feedbackEntry);
+            localStorage.setItem('customerFeedback', JSON.stringify(customerFeedback));
+            
+            // Update customer analytics with feedback
+            const customerAnalytics = JSON.parse(localStorage.getItem('customerAnalytics') || '{}');
+            const customerEmail = currentUser?.email;
+            if (customerEmail && customerAnalytics[customerEmail]) {
+                customerAnalytics[customerEmail].tier = membershipTier;
+                localStorage.setItem('customerAnalytics', JSON.stringify(customerAnalytics));
+            }
+            
+            console.log('Feedback stored for user:', currentUser?.fullName, currentUser?.email);
+            
+            // Award bonus points for each feedback
+            if (currentUser?.email) {
+                loyaltyPoints += 10;
+                membershipTier = calculateTier(loyaltyPoints);
+                
+                // Save to user-specific keys
+                if (currentUser.email === 'john@example.com') {
+                    localStorage.setItem('loyaltyPoints_john', loyaltyPoints.toString());
+                    localStorage.setItem('membershipTier_john', membershipTier);
+                } else if (currentUser.email === 'platinum@restoconnect.com') {
+                    localStorage.setItem('loyaltyPoints_platinum', loyaltyPoints.toString());
+                    localStorage.setItem('membershipTier_platinum', membershipTier);
+                } else {
+                    const userKey = `loyaltyPoints_${currentUser.id}`;
+                    const tierKey = `membershipTier_${currentUser.id}`;
+                    localStorage.setItem(userKey, loyaltyPoints.toString());
+                    localStorage.setItem(tierKey, membershipTier);
+                }
+                
+                localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+                localStorage.setItem('membershipTier', membershipTier);
+                updateLoyaltyDisplay();
+                
+                // Sync with backend
+                syncLoyaltyPointsToBackend();
+            }
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: currentUser?.id || 1,
+                        rating: avgRating,
+                        comment: `Service: ${serviceRating}/5, Food: ${foodRating}/5. ${comment}`,
+                        serviceRating: serviceRating,
+                        foodRating: foodRating
+                    })
+                });
+                
+                alert('Thank you for your feedback! You earned 10 loyalty points.');
+                showThankYouWithBill();
+            } catch (error) {
+                alert('Thank you for your feedback! You earned 10 loyalty points.');
+                showThankYouWithBill();
+            }
+        }
+        
+        function showThankYouWithBill() {
+            const storedOrder = JSON.parse(localStorage.getItem('currentOrderData'));
+            const billHTML = `
+                <style>
+                    @keyframes candleFlicker {
+                        0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.9; }
+                        25% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+                        50% { transform: scale(0.98) rotate(-0.5deg); opacity: 0.95; }
+                        75% { transform: scale(1.02) rotate(0.5deg); opacity: 0.98; }
+                    }
+                    @keyframes billSlide {
+                        0% { transform: translateX(100vw) rotateY(-15deg) rotateX(5deg); opacity: 0; }
+                        60% { transform: translateX(-20px) rotateY(-2deg) rotateX(1deg); opacity: 1; }
+                        100% { transform: translateX(0) rotateY(0deg) rotateX(0deg); opacity: 1; }
+                    }
+                    @keyframes fadeInUp {
+                        0% { transform: translateY(30px); opacity: 0; }
+                        100% { transform: translateY(0); opacity: 1; }
+                    }
+                    .wood-texture {
+                        background: radial-gradient(ellipse at center, #3d2914 0%, #2a1810 50%, #1a0f08 100%);
+                        background-size: 100% 100%;
+                    }
+                    .leather-folder {
+                        background: linear-gradient(145deg, #1a1a1a 0%, #000000 50%, #2d2d2d 100%);
+                        border: 2px solid #333;
+                        box-shadow: 
+                            0 30px 60px rgba(0,0,0,0.9),
+                            inset 0 1px 0 rgba(255,255,255,0.1),
+                            inset 0 -1px 0 rgba(0,0,0,0.5);
+                    }
+                    .bill-paper {
+                        background: linear-gradient(to bottom, #fefefe 0%, #f8f8f8 100%);
+                        box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+                    }
+                </style>
+                <div class="fixed inset-0 z-50 wood-texture" id="thankYouModal">
+                    <div class="absolute inset-0 flex items-center justify-center" style="perspective: 1200px;">
+                        <!-- Multiple candles for ambiance -->
+                        <div class="absolute top-16 right-24 w-3 h-20 bg-gradient-to-b from-yellow-200 via-orange-300 to-red-400 rounded-full opacity-90" style="animation: candleFlicker 3s ease-in-out infinite; box-shadow: 0 0 30px rgba(255, 193, 7, 0.8), 0 0 60px rgba(255, 165, 0, 0.4);"></div>
+                        <div class="absolute top-32 left-28 w-2 h-14 bg-gradient-to-b from-yellow-200 via-orange-300 to-red-400 rounded-full opacity-70" style="animation: candleFlicker 2.5s ease-in-out infinite 0.5s; box-shadow: 0 0 25px rgba(255, 193, 7, 0.6);"></div>
+                        
+                        <!-- Ambient lighting -->
+                        <div class="absolute inset-0 bg-gradient-radial from-transparent via-orange-900/10 to-transparent opacity-60"></div>
+                        
+                        <div class="relative" id="billFolder" style="animation: billSlide 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;">
+                            <div class="leather-folder p-10 rounded-xl" style="width: 450px; height: 600px; transform-style: preserve-3d;">
+                                <div class="bill-paper p-8 rounded-lg h-full flex flex-col" style="font-family: 'Georgia', serif; letter-spacing: 0.5px;">
+                                    <!-- Restaurant Header -->
+                                    <div class="text-center mb-8">
+                                        <div class="text-3xl font-bold text-gray-800 mb-2" style="font-family: 'Georgia', serif; letter-spacing: 2px;">RestoConnect</div>
+                                        <div class="text-sm text-gray-600 mb-3">Fine Dining Experience</div>
+                                        <div class="w-24 h-px bg-gradient-to-r from-transparent via-gray-400 to-transparent mx-auto"></div>
+                                    </div>
+                                    
+                                    <!-- Bill Details -->
+                                    <div class="flex-1 space-y-4 text-gray-700">
+                                        <div class="grid grid-cols-2 gap-4 text-sm">
+                                            <div>
+                                                <div class="font-semibold text-gray-800">Order Details</div>
+                                                <div>Order #${storedOrder ? storedOrder.id : 'N/A'}</div>
+                                                <div>Table ${storedOrder ? storedOrder.table.tableNumber : 'N/A'}</div>
+                                            </div>
+                                            <div class="text-right">
+                                                <div class="font-semibold text-gray-800">Date & Time</div>
+                                                <div>${new Date().toLocaleDateString('en-IN')}</div>
+                                                <div>${new Date().toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit'})}</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="border-t border-gray-300 pt-4 mt-6">
+                                            <div class="text-center">
+                                                <div class="text-sm text-gray-600 mb-2">Total Amount</div>
+                                                <div class="text-4xl font-bold text-gray-800" style="font-family: 'Georgia', serif;">₹${storedOrder ? storedOrder.totalPrice : '0.00'}</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="border-t border-gray-300 pt-6 mt-8 text-center">
+                                            <div class="text-lg italic text-gray-700 mb-2" style="font-family: 'Georgia', serif;">"Thank you for dining with us"</div>
+                                            <div class="text-sm text-gray-500">We hope to see you again soon</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="closeThankYou()" class="absolute bottom-16 bg-gradient-to-r from-amber-600 to-amber-700 text-white px-10 py-4 rounded-full hover:from-amber-700 hover:to-amber-800 transition-all duration-500 shadow-2xl opacity-0 transform translate-y-8" id="continueBtn" style="font-family: 'Georgia', serif; font-size: 16px; letter-spacing: 1px; animation: fadeInUp 1s ease-out 3.5s forwards;">
+                            Continue Your Journey
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', billHTML);
+            
+            setTimeout(() => {
+                playThankYouVoice();
+            }, 3000);
+        }
+        
+        function playThankYouVoice() {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance('Thank you for dining with us. We hope you enjoyed your experience.');
+                utterance.rate = 0.6;
+                utterance.pitch = 0.8;
+                utterance.volume = 0.9;
+                utterance.voice = speechSynthesis.getVoices().find(voice => voice.name.includes('Female')) || speechSynthesis.getVoices()[0];
+                speechSynthesis.speak(utterance);
+            }
+        }
+        
+        function closeThankYou() {
+            const modal = document.getElementById('thankYouModal');
+            if (modal) {
+                modal.remove();
+            }
+            completeDiningExperience();
+        }
+        
+        function skipFeedback() {
+            if (confirm('Are you sure you want to skip feedback?')) {
+                showThankYouWithBill();
+            }
+        }
+        
+        function completeDiningExperience() {
+            // Clear all order data
+            currentOrderId = null;
+            selectedTable = null;
+            currentOrder = [];
+            localStorage.removeItem('currentOrderId');
+            localStorage.removeItem('currentOrderData');
+            localStorage.removeItem('selectedTable');
+            localStorage.removeItem('currentOrder');
+            
+            alert('Thank you for dining with us!');
+            showPage('tablesPage', 'tablesBtn');
+            loadTables();
+        }
+
+        function showPage(pageId, btnId) {
+            // Clear existing refresh interval
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+                refreshInterval = null;
+            }
+            
+            // Hide all pages
+            document.querySelectorAll('[id$="Page"]').forEach(page => page.classList.add('hidden'));
+            
+            // Reset all nav buttons
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                btn.classList.add('text-gray-500');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+            
+            // Highlight selected button
+            if (btnId) {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.classList.remove('text-gray-500');
+                    btn.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+                }
+            }
+            
+            // Start auto-refresh for specific pages
+            startAutoRefresh(pageId);
+        }
+        
+        function startAutoRefresh(pageId) {
+            if (pageId === 'tablesPage') {
+                refreshInterval = setInterval(loadTables, 10000); // Refresh every 10 seconds
+            } else if (pageId === 'menuPage') {
+                refreshInterval = setInterval(loadMenu, 15000); // Refresh every 15 seconds
+            } else if (pageId === 'orderTrackingPage') {
+                refreshInterval = setInterval(loadCurrentOrder, 5000); // Refresh every 5 seconds
+            }
+        }
+
+        // Tables
+        async function loadTables() {
+            try {
+                const response = await fetch('http://localhost:8080/api/tables');
+                const tables = await response.json();
+                displayTables(tables);
+            } catch (error) {
+                console.error('Error loading tables:', error);
+            }
+        }
+
+        function displayTables(tables) {
+            const grid = document.getElementById('tablesGrid');
+            grid.innerHTML = `
+                <div class="col-span-full">
+                    <!-- Restaurant Layout Header -->
+                    <div class="bg-gradient-to-r from-amber-100 to-orange-100 rounded-2xl p-6 mb-8 text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Restaurant Floor Plan</h3>
+                        <p class="text-gray-600">Select your preferred table</p>
+                    </div>
+                    
+                    <!-- Legend -->
+                    <div class="flex justify-center space-x-8 mb-8">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-green-500 rounded-lg border-2 border-green-600"></div>
+                            <span class="text-sm font-medium text-gray-700">Available</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-blue-500 rounded-lg border-2 border-blue-600"></div>
+                            <span class="text-sm font-medium text-gray-700">Selected</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-red-500 rounded-lg border-2 border-red-600"></div>
+                            <span class="text-sm font-medium text-gray-700">Occupied</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Restaurant Layout -->
+                    <div class="bg-white rounded-3xl shadow-2xl p-8 mx-auto max-w-4xl" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                        <!-- Kitchen Area -->
+                        <div class="bg-gray-200 rounded-2xl p-4 mb-8 text-center">
+                            <span class="text-gray-600 font-semibold">🍳 KITCHEN</span>
+                        </div>
+                        
+                        <!-- Tables Grid -->
+                        <div class="grid grid-cols-6 gap-6" id="tableSeats">
+                            ${tables.map((table, index) => {
+                                const isAvailable = table.status === 'AVAILABLE';
+                                const seatClass = isAvailable ? 'bg-green-500 hover:bg-green-600 border-green-600' : 'bg-red-500 border-red-600 cursor-not-allowed';
+                                return `
+                                    <div class="relative group" style="animation: fadeInUp 0.6s ease-out ${index * 0.05}s forwards; opacity: 0;">
+                                        <div class="${seatClass} w-16 h-16 rounded-xl border-2 flex items-center justify-center cursor-pointer transition-all duration-300 transform hover:scale-110 shadow-lg" 
+                                             onclick="${isAvailable ? `selectTable(${JSON.stringify(table).replace(/"/g, '&quot;')})` : ''}" 
+                                             data-table-id="${table.id}">
+                                            <span class="text-white font-bold text-lg">${table.tableNumber}</span>
+                                        </div>
+                                        <div class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                            <div class="bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                                                ${table.capacity} seats
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        
+                        <!-- Entrance -->
+                        <div class="bg-amber-200 rounded-2xl p-4 mt-8 text-center">
+                            <span class="text-amber-800 font-semibold">🚪 ENTRANCE</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Selection Summary -->
+                    <div id="selectionSummary" class="hidden mt-8 bg-white rounded-2xl shadow-xl p-6 mx-auto max-w-md">
+                        <h4 class="text-xl font-bold text-gray-900 mb-4 text-center">Table Selected</h4>
+                        <div id="selectedTableInfo" class="text-center mb-6"></div>
+                        <button id="proceedBtn" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-4 px-6 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 transition-all duration-300 shadow-lg text-lg">
+                            Proceed to Menu
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add CSS for animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInUp {
+                    0% { transform: translateY(20px); opacity: 0; }
+                    100% { transform: translateY(0); opacity: 1; }
+                }
+                .selected-table {
+                    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+                    transform: scale(1.1) !important;
+                    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.5) !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        let selectedTableData = null;
+        
+        function selectTable(table) {
+            // Remove previous selection
+            document.querySelectorAll('[data-table-id]').forEach(el => {
+                el.classList.remove('selected-table');
+            });
+            
+            // Select current table
+            const tableElement = document.querySelector(`[data-table-id="${table.id}"]`);
+            tableElement.classList.add('selected-table');
+            
+            selectedTableData = table;
+            
+            // Show selection summary
+            const summary = document.getElementById('selectionSummary');
+            const info = document.getElementById('selectedTableInfo');
+            
+            info.innerHTML = `
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 mb-4">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">Table ${table.tableNumber}</div>
+                    <div class="text-gray-600">Capacity: ${table.capacity} guests</div>
+                    <div class="text-green-600 font-semibold mt-2">✓ Available Now</div>
+                </div>
+            `;
+            
+            summary.classList.remove('hidden');
+            summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // Add click handler for proceed button
+            document.getElementById('proceedBtn').onclick = () => {
+                showReservationModal(table);
+            };
+        }
+        
+        function showReservationModal(table) {
+            const modalHTML = `
+                <style>
+                    @keyframes modalSlideIn {
+                        0% { transform: translateY(-100px); opacity: 0; }
+                        100% { transform: translateY(0); opacity: 1; }
+                    }
+                    @keyframes confirmationPulse {
+                        0%, 100% { transform: scale(1); }
+                        50% { transform: scale(1.05); }
+                    }
+                </style>
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" id="reservationModal">
+                    <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl" style="animation: modalSlideIn 0.5s ease-out;">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl font-bold text-white">${table.tableNumber}</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2" style="font-family: 'Georgia', serif;">Reserve Table ${table.tableNumber}</h3>
+                            <p class="text-gray-600">Capacity: ${table.capacity} guests</p>
+                        </div>
+                        
+                        <form id="reservationForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Number of Guests</label>
+                                <select id="partySize" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-lg">
+                                    ${Array.from({length: table.capacity}, (_, i) => 
+                                        `<option value="${i + 1}" ${i === 1 ? 'selected' : ''}>${i + 1} Guest${i === 0 ? '' : 's'}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Preferred Time</label>
+                                <select id="reservationTime" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-lg">
+                                    <option value="now">Now</option>
+                                    <option value="30min">In 30 minutes</option>
+                                    <option value="1hour">In 1 hour</option>
+                                    <option value="2hour">In 2 hours</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Special Requests (Optional)</label>
+                                <textarea id="specialNotes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500" placeholder="Birthday celebration, dietary requirements, etc."></textarea>
+                            </div>
+                            
+                            <div class="flex space-x-4">
+                                <button type="button" onclick="closeReservationModal()" class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors font-semibold">
+                                    Cancel
+                                </button>
+                                <button type="submit" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white py-3 px-6 rounded-xl font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-lg">
+                                    Confirm Reservation
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            document.getElementById('reservationForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                confirmReservation(table);
+            });
+        }
+        
+        function confirmReservation(table) {
+            const partySize = document.getElementById('partySize').value;
+            const time = document.getElementById('reservationTime').value;
+            const notes = document.getElementById('specialNotes').value;
+            
+            selectedTable = { ...table, partySize: parseInt(partySize), time, notes };
+            localStorage.setItem('selectedTable', JSON.stringify(selectedTable));
+            
+            // Update table status in UI
+            const tableElement = document.querySelector(`[data-table-id="${table.id}"]`);
+            tableElement.className = 'bg-blue-500 border-blue-600 w-16 h-16 rounded-xl border-2 flex items-center justify-center transition-all duration-300 shadow-lg selected-table';
+            
+            showReservationConfirmation(table, partySize, time);
+        }
+        
+        function showReservationConfirmation(table, partySize, time) {
+            const modal = document.getElementById('reservationModal');
+            modal.innerHTML = `
+                <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl text-center" style="animation: confirmationPulse 2s ease-in-out;">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4" style="animation: confirmationPulse 1s ease-in-out infinite;">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2" style="font-family: 'Georgia', serif;">Reservation Confirmed!</h3>
+                        <p class="text-gray-600 text-lg">Your table is ready</p>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 mb-6">
+                        <div class="space-y-3 text-left">
+                            <div class="flex justify-between">
+                                <span class="font-semibold text-gray-700">Table:</span>
+                                <span class="text-gray-900 font-bold">${table.tableNumber}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold text-gray-700">Guests:</span>
+                                <span class="text-gray-900">${partySize}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold text-gray-700">Time:</span>
+                                <span class="text-gray-900">${time === 'now' ? 'Now' : time.replace('min', ' minutes').replace('hour', ' hour')}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="proceedToMenu()" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-white py-4 px-6 rounded-xl font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-lg text-lg">
+                        Proceed to Menu
+                    </button>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(`Table ${table.tableNumber} has been reserved for ${partySize} guests. Welcome to RestoConnect!`);
+                    utterance.rate = 0.8;
+                    utterance.pitch = 1.0;
+                    utterance.volume = 0.8;
+                    speechSynthesis.speak(utterance);
+                }
+            }, 500);
+        }
+        
+        function closeReservationModal() {
+            const modal = document.getElementById('reservationModal');
+            if (modal) modal.remove();
+        }
+        
+        function proceedToMenu() {
+            closeReservationModal();
+            showPage('menuPage', 'menuBtn');
+            loadMenu();
+        }
+
+        // Menu
+        async function loadMenu() {
+            try {
+                const response = await fetch('http://localhost:8080/api/menu');
+                const menuItems = await response.json();
+                displayMenu(menuItems);
+                
+                // Update table info display
+                if (selectedTable) {
+                    document.getElementById('tableInfo').textContent = 
+                        `Table ${selectedTable.tableNumber} - Party of ${selectedTable.partySize || 'N/A'}`;
+                }
+            } catch (error) {
+                console.error('Error loading menu:', error);
+            }
+        }
+
+        function displayMenu(menuItems) {
+            const container = document.getElementById('menuItems');
+            container.innerHTML = '';
+
+            menuItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'bg-white rounded-lg shadow-md overflow-hidden';
+                itemDiv.innerHTML = `
+                    <img src="${item.imageUrl || 'https://via.placeholder.com/300x200'}" alt="${item.name}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold">${item.name}</h3>
+                        <p class="text-gray-600 text-sm mb-2">${item.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-green-600">₹${item.price}</span>
+                            <button onclick="addToOrder(${item.id}, '${item.name}', ${item.price})" 
+                                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                                Add to Order
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function addToOrder(menuItemId, name, price) {
+            const existingItem = currentOrder.find(item => item.menuItemId === menuItemId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                currentOrder.push({ menuItemId, name, price, quantity: 1 });
+            }
+            updateOrderSummary();
+            saveCartToBackend();
+        }
+
+        function updateOrderSummary() {
+            const summary = document.getElementById('orderSummary');
+            const total = document.getElementById('orderTotal');
+            const placeBtn = document.getElementById('placeOrderBtn');
+
+            summary.innerHTML = '';
+            let totalPrice = 0;
+
+            currentOrder.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between text-sm';
+                itemDiv.innerHTML = `
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>₹${itemTotal.toFixed(2)}</span>
+                `;
+                summary.appendChild(itemDiv);
+            });
+
+            total.textContent = totalPrice.toFixed(2);
+            placeBtn.disabled = currentOrder.length === 0;
+        }
+
+        document.getElementById('placeOrderBtn').addEventListener('click', () => {
+            if (!selectedTable || currentOrder.length === 0) return;
+            showPaymentPage();
+        });
+        
+        function showPaymentPage() {
+            const totalPrice = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tierDiscount = calculateLoyaltyDiscount(totalPrice);
+            const pointsUsed = parseInt(document.getElementById('pointsSlider')?.value || 0);
+            const pointsDiscount = pointsUsed / 10;
+            const finalPrice = totalPrice - tierDiscount - pointsDiscount;
+            
+            // Show Platinum card option for Platinum users
+            const loyaltySection = document.getElementById('loyaltySection');
+            const platinumOption = document.getElementById('platinumCardOption');
+            
+            if (membershipTier === 'Platinum') {
+                // Show Platinum card option
+                if (platinumOption) {
+                    platinumOption.classList.remove('hidden');
+                }
+                // Hide loyalty section for Platinum users
+                if (loyaltySection) loyaltySection.style.display = 'none';
+            } else {
+                // Hide Platinum card option
+                if (platinumOption) platinumOption.classList.add('hidden');
+                // Show loyalty section
+                if (loyaltySection) loyaltySection.style.display = 'block';
+            }
+            
+            document.getElementById('orderSummaryPayment').innerHTML = `
+                <h3 class="font-semibold mb-4">Order Summary</h3>
+                <div class="space-y-2 mb-4">
+                    ${currentOrder.map(item => `
+                        <div class="flex justify-between">
+                            <span>${item.name} x${item.quantity}</span>
+                            <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="border-t pt-2">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span>₹${totalPrice.toFixed(2)}</span>
+                    </div>
+                    ${tierDiscount > 0 ? `
+                        <div class="flex justify-between text-green-600">
+                            <span>Tier Discount (${membershipTier}):</span>
+                            <span>-₹${tierDiscount.toFixed(2)}</span>
+                        </div>
+                    ` : ''}
+                    ${pointsDiscount > 0 ? `
+                        <div class="flex justify-between text-blue-600">
+                            <span>Points Discount (${pointsUsed} pts):</span>
+                            <span>-₹${pointsDiscount.toFixed(2)}</span>
+                        </div>
+                    ` : ''}
+                    <div class="flex justify-between font-bold text-lg">
+                        <span>Total:</span>
+                        <span>₹${finalPrice.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+            
+            if (membershipTier !== 'Platinum') {
+                updateLoyaltyInfo(finalPrice);
+            }
+            showPage('paymentPage', '');
+            
+            // Initialize Lucide icons and points slider
+            setTimeout(() => {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+                if (membershipTier !== 'Platinum') {
+                    setupPointsSlider();
+                }
+            }, 100);
+        }
+        
+        function calculateLoyaltyDiscount(amount) {
+            const discounts = { Bronze: 0, Silver: 0.05, Gold: 0.10, Platinum: 0.15 };
+            return amount * (discounts[membershipTier] || 0);
+        }
+        
+        function updateLoyaltyInfo(orderAmount) {
+            const pointsToEarn = Math.floor(orderAmount / 10);
+            const newPoints = loyaltyPoints + pointsToEarn;
+            const newTier = calculateTier(newPoints);
+            
+            document.getElementById('loyaltyInfo').innerHTML = `
+                <div class="text-sm">
+                    <div>Current Points: <span class="font-semibold">${loyaltyPoints}</span></div>
+                    <div>Current Tier: <span class="font-semibold text-amber-600">${membershipTier}</span></div>
+                    <div class="text-green-600">You'll earn <span class="font-semibold">${pointsToEarn}</span> points from this order!</div>
+                    ${newTier !== membershipTier ? `<div class="text-purple-600 font-semibold">🎉 You'll reach ${newTier} tier!</div>` : ''}
+                </div>
+            `;
+        }
+        
+        function calculateTier(points) {
+            if (points >= 1000) return 'Platinum';
+            if (points >= 500) return 'Gold';
+            if (points >= 200) return 'Silver';
+            return 'Bronze';
+        }
+        
+        document.getElementById('proceedPaymentBtn').addEventListener('click', processPayment);
+        
+        // Handle split payment option visibility
+        document.addEventListener('change', (e) => {
+            if (e.target.name === 'paymentMethod') {
+                const splitOptions = document.getElementById('splitPayOptions');
+                if (e.target.value === 'split') {
+                    splitOptions.classList.remove('hidden');
+                    updateSplitAmount();
+                } else {
+                    splitOptions.classList.add('hidden');
+                }
+            }
+            if (e.target.id === 'splitCount') {
+                updateSplitAmount();
+            }
+        });
+        
+        function setupPointsSlider() {
+            const slider = document.getElementById('pointsSlider');
+            const pointsDisplay = document.getElementById('pointsToUse');
+            const discountDisplay = document.getElementById('pointsDiscount');
+            
+            if (slider) {
+                slider.max = loyaltyPoints;
+                slider.addEventListener('input', (e) => {
+                    const points = parseInt(e.target.value);
+                    const discount = points / 10;
+                    pointsDisplay.textContent = `${points} pts`;
+                    discountDisplay.textContent = discount.toFixed(2);
+                    updatePaymentSummary();
+                });
+            }
+        }
+        
+        function updatePaymentSummary() {
+            const totalPrice = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tierDiscount = calculateLoyaltyDiscount(totalPrice);
+            const pointsUsed = parseInt(document.getElementById('pointsSlider')?.value || 0);
+            const pointsDiscount = pointsUsed / 10;
+            const finalPrice = totalPrice - tierDiscount - pointsDiscount;
+            
+            // Update order summary in payment page
+            const summaryHTML = `
+                <h3 class="font-semibold mb-4">Order Summary</h3>
+                <div class="space-y-2 mb-4">
+                    ${currentOrder.map(item => `
+                        <div class="flex justify-between">
+                            <span>${item.name} x${item.quantity}</span>
+                            <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="border-t pt-2">
+                    <div class="flex justify-between">
+                        <span>Subtotal:</span>
+                        <span>₹${totalPrice.toFixed(2)}</span>
+                    </div>
+                    ${tierDiscount > 0 ? `
+                        <div class="flex justify-between text-green-600">
+                            <span>Tier Discount (${membershipTier}):</span>
+                            <span>-₹${tierDiscount.toFixed(2)}</span>
+                        </div>
+                    ` : ''}
+                    ${pointsDiscount > 0 ? `
+                        <div class="flex justify-between text-blue-600">
+                            <span>Points Discount (${pointsUsed} pts):</span>
+                            <span>-₹${pointsDiscount.toFixed(2)}</span>
+                        </div>
+                    ` : ''}
+                    <div class="flex justify-between font-bold text-lg">
+                        <span>Total:</span>
+                        <span>₹${finalPrice.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+            
+            const summaryElement = document.getElementById('orderSummaryPayment');
+            if (summaryElement) {
+                summaryElement.innerHTML = summaryHTML;
+            }
+        }
+        
+        function updateSplitAmount() {
+            const totalPrice = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tierDiscount = calculateLoyaltyDiscount(totalPrice);
+            const pointsUsed = parseInt(document.getElementById('pointsSlider')?.value || 0);
+            const pointsDiscount = pointsUsed / 10;
+            const finalPrice = totalPrice - tierDiscount - pointsDiscount;
+            const splitCount = parseInt(document.getElementById('splitCount').value);
+            const splitAmount = finalPrice / splitCount;
+            document.getElementById('splitAmount').textContent = `₹${splitAmount.toFixed(2)}`;
+        }
+        
+        async function processPayment() {
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const totalPrice = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tierDiscount = calculateLoyaltyDiscount(totalPrice);
+            const pointsUsed = parseInt(document.getElementById('pointsSlider')?.value || 0);
+            const pointsDiscount = pointsUsed / 10;
+            const finalPrice = totalPrice - tierDiscount - pointsDiscount;
+            
+            if (paymentMethod === 'cash') {
+                completeOrder(finalPrice);
+            } else if (paymentMethod === 'split') {
+                showSplitPaymentModal(finalPrice);
+            } else if (paymentMethod === 'platinum') {
+                showPlatinumCardModal(finalPrice);
+            } else {
+                showPaymentModal(paymentMethod, finalPrice);
+            }
+        }
+        
+        function showPaymentModal(method, amount) {
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" id="paymentModal">
+                    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+                        <h3 class="text-xl font-bold mb-4">${method === 'card' ? 'Card Payment' : 'UPI Payment'}</h3>
+                        ${method === 'card' ? `
+                            <div class="space-y-4">
+                                <input type="text" placeholder="Card Number" class="w-full p-3 border rounded-lg">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="text" placeholder="MM/YY" class="p-3 border rounded-lg">
+                                    <input type="text" placeholder="CVV" class="p-3 border rounded-lg">
+                                </div>
+                                <input type="text" placeholder="Cardholder Name" class="w-full p-3 border rounded-lg">
+                            </div>
+                        ` : `
+                            <div class="text-center">
+                                <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                                    <div class="text-6xl mb-2">📱</div>
+                                    <p>Scan QR code with your UPI app</p>
+                                    <div class="bg-white p-4 rounded-lg mt-4 inline-block">
+                                        <div class="w-32 h-32 bg-gray-200 flex items-center justify-center">
+                                            QR Code
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `}
+                        <div class="mt-6 text-center">
+                            <div class="text-2xl font-bold mb-4">₹${amount.toFixed(2)}</div>
+                            <div class="flex space-x-4">
+                                <button onclick="closePaymentModal()" class="flex-1 bg-gray-400 text-white py-2 rounded-lg">Cancel</button>
+                                <button onclick="completePayment(${amount})" class="flex-1 bg-green-600 text-white py-2 rounded-lg">Pay Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            if (modal) modal.remove();
+        }
+        
+        function completePayment(amount) {
+            closePaymentModal();
+            completeOrder(amount);
+        }
+        
+        function showSplitPaymentModal(totalAmount) {
+            const splitCount = parseInt(document.getElementById('splitCount').value);
+            const splitAmount = totalAmount / splitCount;
+            
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" id="paymentModal">
+                    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+                        <h3 class="text-xl font-bold mb-4 text-center">👥 Split Payment</h3>
+                        <div class="text-center mb-6">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">₹${totalAmount.toFixed(2)}</div>
+                            <div class="text-gray-600">Total Amount</div>
+                            <div class="text-lg font-semibold text-green-600 mt-2">₹${splitAmount.toFixed(2)} per person</div>
+                            <div class="text-sm text-gray-500">(${splitCount} people)</div>
+                        </div>
+                        
+                        <div class="bg-gray-100 p-6 rounded-lg mb-6">
+                            <div class="text-center mb-4">
+                                <div class="text-lg font-semibold mb-2">Scan QR Code to Pay</div>
+                                <div class="bg-white p-4 rounded-lg inline-block shadow-md">
+                                    <div class="w-48 h-48 bg-gradient-to-br from-blue-100 to-purple-100 flex flex-col items-center justify-center rounded-lg">
+                                        <div class="text-6xl mb-2">📱</div>
+                                        <div class="text-xs text-center text-gray-600">
+                                            QR Code for<br>
+                                            ₹${splitAmount.toFixed(2)}
+                                        </div>
+                                        <div class="mt-2 grid grid-cols-8 gap-1">
+                                            ${Array.from({length: 64}, (_, i) => 
+                                                `<div class="w-1 h-1 ${Math.random() > 0.5 ? 'bg-black' : 'bg-white'}"></div>`
+                                            ).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center text-sm text-gray-600">
+                                Each person scans and pays ₹${splitAmount.toFixed(2)}
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="text-sm font-medium text-gray-700">Payment Progress:</div>
+                            <div id="paymentProgress" class="space-y-2">
+                                ${Array.from({length: splitCount}, (_, i) => `
+                                    <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                        <span>Person ${i + 1}</span>
+                                        <span id="status-${i}" class="text-orange-500">⏳ Pending</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button onclick="closePaymentModal()" class="flex-1 bg-gray-400 text-white py-2 rounded-lg">Cancel</button>
+                            <button onclick="simulateSplitPayment(${totalAmount}, ${splitCount})" class="flex-1 bg-blue-600 text-white py-2 rounded-lg">Simulate Payment</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        function simulateSplitPayment(totalAmount, splitCount) {
+            let paidCount = 0;
+            
+            const interval = setInterval(() => {
+                if (paidCount < splitCount) {
+                    document.getElementById(`status-${paidCount}`).innerHTML = '<span class="text-green-500">✓ Paid</span>';
+                    paidCount++;
+                    
+                    if (paidCount === splitCount) {
+                        setTimeout(() => {
+                            closePaymentModal();
+                            completeOrder(totalAmount);
+                        }, 1000);
+                        clearInterval(interval);
+                    }
+                } else {
+                    clearInterval(interval);
+                }
+            }, 1500);
+        }
+        
+        function showPlatinumCardModal(amount) {
+            const modalHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" id="paymentModal">
+                    <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+                        <h3 class="text-xl font-bold mb-4 text-center text-purple-800">
+                            <i data-lucide="crown" class="w-6 h-6 inline mr-2"></i>
+                            Platinum Card Payment
+                        </h3>
+                        <div class="text-center mb-6">
+                            <div class="text-3xl font-bold text-purple-600 mb-2">₹${amount.toFixed(2)}</div>
+                            <div class="text-gray-600">Payment Amount</div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-purple-800">Card Number</label>
+                                <input type="text" id="platinumCardNumber" placeholder="Enter your Platinum card number" 
+                                       class="w-full p-3 border-2 border-purple-200 rounded-lg focus:border-purple-500 focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-purple-800">Expiry</label>
+                                    <input type="text" id="platinumExpiry" placeholder="MM/YY" 
+                                           class="w-full p-3 border-2 border-purple-200 rounded-lg focus:border-purple-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-purple-800">CVV</label>
+                                    <input type="text" id="platinumCvv" placeholder="CVV" 
+                                           class="w-full p-3 border-2 border-purple-200 rounded-lg focus:border-purple-500 focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-purple-800">Cardholder Name</label>
+                                <input type="text" id="platinumCardName" placeholder="Name on card" 
+                                       class="w-full p-3 border-2 border-purple-200 rounded-lg focus:border-purple-500 focus:outline-none">
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-purple-100 to-pink-100 p-3 rounded-lg mb-6">
+                            <div class="text-center text-sm text-purple-700">
+                                <i data-lucide="shield-check" class="w-4 h-4 inline mr-1"></i>
+                                Secure Platinum Card Processing
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button onclick="closePaymentModal()" class="flex-1 bg-gray-400 text-white py-2 rounded-lg">Cancel</button>
+                            <button onclick="completePlatinumPayment(${amount})" class="flex-1 bg-purple-600 text-white py-2 rounded-lg">
+                                <i data-lucide="crown" class="w-4 h-4 inline mr-1"></i>
+                                Pay Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            lucide.createIcons();
+        }
+        
+        function completePlatinumPayment(amount) {
+            const cardNumber = document.getElementById('platinumCardNumber').value;
+            const expiry = document.getElementById('platinumExpiry').value;
+            const cvv = document.getElementById('platinumCvv').value;
+            const cardName = document.getElementById('platinumCardName').value;
+            
+            if (!cardNumber || !expiry || !cvv || !cardName) {
+                alert('Please fill in all card details');
+                return;
+            }
+            
+            closePaymentModal();
+            completeOrder(amount);
+        }
+        
+        // Download card functionality
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'downloadCardBtn') {
+                downloadPlatinumCard();
+            }
+        });
+        
+        function downloadPlatinumCard() {
+            const cardData = {
+                cardNumber: generateCardNumber(),
+                holderName: currentUser?.fullName || 'Platinum Member',
+                tier: 'Platinum',
+                benefits: ['15% discount', 'Priority booking', 'Exclusive menu']
+            };
+            
+            const dataStr = JSON.stringify(cardData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'platinum-card.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        async function completeOrder(finalPrice) {
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const paymentMethodNames = {
+                'card': 'Credit/Debit Card',
+                'upi': 'UPI Payment',
+                'cash': 'Pay at Counter',
+                'split': 'Split Payment',
+                'platinum': 'Platinum Card'
+            };
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        userId: currentUser?.id || 1,
+                        tableId: selectedTable.id,
+                        items: currentOrder,
+                        specialRequests: document.getElementById('specialRequests').value,
+                        finalPrice: finalPrice,
+                        paymentMethod: paymentMethodNames[paymentMethod]
+                    })
+                });
+
+                if (response.ok) {
+                    const order = await response.json();
+                    order.estimatedTimeMinutes = 25;
+                    order.orderTime = new Date().toISOString();
+                    order.paymentMethod = paymentMethodNames[paymentMethod];
+                    processOrderSuccess(order, finalPrice);
+                } else {
+                    const mockOrder = {
+                        id: Math.floor(Math.random() * 1000),
+                        table: selectedTable,
+                        totalPrice: finalPrice,
+                        status: 'PLACED',
+                        specialRequests: document.getElementById('specialRequests').value,
+                        estimatedTimeMinutes: 25,
+                        orderTime: new Date().toISOString(),
+                        paymentMethod: paymentMethodNames[paymentMethod],
+                        user: {
+                            id: currentUser?.id || 4,
+                            fullName: currentUser?.fullName || 'Platinum User',
+                            email: currentUser?.email || 'platinum@restoconnect.com'
+                        }
+                    };
+                    processOrderSuccess(mockOrder, finalPrice);
+                }
+            } catch (error) {
+                const mockOrder = {
+                    id: Math.floor(Math.random() * 1000),
+                    table: selectedTable,
+                    totalPrice: finalPrice,
+                    status: 'PLACED',
+                    specialRequests: document.getElementById('specialRequests').value,
+                    estimatedTimeMinutes: 25,
+                    orderTime: new Date().toISOString(),
+                    paymentMethod: paymentMethodNames[paymentMethod],
+                    user: {
+                        id: currentUser?.id || 4,
+                        fullName: currentUser?.fullName || 'Platinum User',
+                        email: currentUser?.email || 'platinum@restoconnect.com'
+                    }
+                };
+                processOrderSuccess(mockOrder, finalPrice);
+            }
+        }
+        
+        function processOrderSuccess(order, finalPrice) {
+            // Deduct used points and add earned points
+            const pointsUsed = parseInt(document.getElementById('pointsSlider')?.value || 0);
+            const pointsEarned = Math.floor(finalPrice / 10);
+            loyaltyPoints = loyaltyPoints - pointsUsed + pointsEarned;
+            membershipTier = calculateTier(loyaltyPoints);
+            
+            // Update user-specific loyalty data
+            if (currentUser?.email) {
+                if (currentUser.email === 'john@example.com') {
+                    localStorage.setItem('loyaltyPoints_john', loyaltyPoints.toString());
+                    localStorage.setItem('membershipTier_john', membershipTier);
+                } else if (currentUser.email === 'platinum@restoconnect.com') {
+                    localStorage.setItem('loyaltyPoints_platinum', loyaltyPoints.toString());
+                    localStorage.setItem('membershipTier_platinum', membershipTier);
+                } else {
+                    const userKey = `loyaltyPoints_${currentUser.id}`;
+                    const tierKey = `membershipTier_${currentUser.id}`;
+                    localStorage.setItem(userKey, loyaltyPoints.toString());
+                    localStorage.setItem(tierKey, membershipTier);
+                }
+            }
+            
+            localStorage.setItem('loyaltyPoints', loyaltyPoints.toString());
+            localStorage.setItem('membershipTier', membershipTier);
+            updateLoyaltyDisplay();
+            
+            // Sync with backend
+            syncLoyaltyPointsToBackend();
+            
+            // Store order in customer orders for admin tracking
+            const customerOrders = JSON.parse(localStorage.getItem('customerOrders') || '{}');
+            const customerEmail = currentUser?.email;
+            if (customerEmail) {
+                if (!customerOrders[customerEmail]) {
+                    customerOrders[customerEmail] = [];
+                }
+                
+                // Create proper customer analytics entry
+                const customerAnalytics = JSON.parse(localStorage.getItem('customerAnalytics') || '{}');
+                if (!customerAnalytics[customerEmail]) {
+                    customerAnalytics[customerEmail] = {
+                        name: currentUser?.fullName || 'Unknown Customer',
+                        email: customerEmail,
+                        orders: 0,
+                        revenue: 0,
+                        tier: membershipTier
+                    };
+                }
+                
+                customerAnalytics[customerEmail].orders += 1;
+                customerAnalytics[customerEmail].revenue += finalPrice;
+                customerAnalytics[customerEmail].tier = membershipTier;
+                
+                const orderEntry = {
+                    id: order.id,
+                    total: finalPrice,
+                    paymentMethod: order.paymentMethod || 'Cash',
+                    date: new Date().toISOString(),
+                    status: 'COMPLETED',
+                    customerName: currentUser?.fullName || 'Unknown Customer',
+                    user: {
+                        fullName: currentUser?.fullName || 'Unknown Customer',
+                        email: customerEmail
+                    }
+                };
+                
+                // Override order user data to ensure correct attribution
+                if (order.user) {
+                    order.user.fullName = currentUser?.fullName || 'Unknown Customer';
+                    order.user.email = customerEmail;
+                }
+                
+                customerOrders[customerEmail].push(orderEntry);
+                
+                localStorage.setItem('customerOrders', JSON.stringify(customerOrders));
+                localStorage.setItem('customerAnalytics', JSON.stringify(customerAnalytics));
+                
+                console.log('=== ORDER STORAGE DEBUG ===');
+                console.log('Current User:', currentUser);
+                console.log('Customer Email:', customerEmail);
+                console.log('Order Entry:', orderEntry);
+                console.log('All Customer Orders:', customerOrders);
+                console.log('========================');
+            
+                // Force refresh admin panel data
+                window.dispatchEvent(new StorageEvent('storage', {
+                    key: 'customerOrders',
+                    newValue: JSON.stringify(customerOrders)
+                }));
+            }
+            
+            // Send SMS notification
+            sendSMSNotification(order);
+            
+            currentOrderId = order.id;
+            localStorage.setItem('currentOrderId', order.id);
+            localStorage.setItem('currentOrderData', JSON.stringify(order));
+            currentOrder = [];
+            localStorage.setItem('currentOrder', JSON.stringify(currentOrder));
+            updateOrderSummary();
+            showPage('orderTrackingPage', 'ordersBtn');
+            startOrderTracking(order);
+            
+            alert(`Order placed successfully! You earned ${pointsEarned} loyalty points.`);
+        }
+        
+        function sendSMSNotification(order) {
+            // Simulate SMS notification
+            console.log(`SMS: Order #${order.id} confirmed! Estimated time: ${order.estimatedTimeMinutes} minutes. Track your order in the app.`);
+            
+            // In real implementation, this would call your SMS service
+            // fetch('/api/sms/send', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({
+            //         phone: currentUser.phone,
+            //         message: `Order #${order.id} confirmed! Estimated time: ${order.estimatedTimeMinutes} minutes.`
+            //     })
+            // });
+        }
+
+        // Order Tracking
+        function startOrderTracking(order) {
+            displayOrderDetails(order);
+            updateOrderStatus(order.status);
+            startTimer(order);
+        }
+
+        function displayOrderDetails(order) {
+            const details = document.getElementById('orderDetails');
+            details.innerHTML = `
+                <h3 class="text-lg font-semibold mb-2">Order #${order.id}</h3>
+                <p class="text-gray-600">Table: ${order.table.tableNumber}</p>
+                <p class="text-gray-600">Total: ₹${order.totalPrice}</p>
+                <p class="text-gray-600">Estimated Time: ${order.estimatedTimeMinutes} minutes</p>
+                ${order.specialRequests ? `<p class="text-gray-600">Special Requests: ${order.specialRequests}</p>` : ''}
+            `;
+        }
+
+        function updateOrderStatus(status) {
+            const statusContainer = document.getElementById('orderStatus');
+            const statuses = ['PLACED', 'PREPARING', 'READY', 'COMPLETED'];
+            const currentIndex = statuses.indexOf(status);
+
+            statusContainer.innerHTML = '';
+            statuses.forEach((s, index) => {
+                const statusDiv = document.createElement('div');
+                statusDiv.className = `px-4 py-2 rounded-md ${
+                    index <= currentIndex ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-600'
+                }`;
+                statusDiv.textContent = s;
+                statusContainer.appendChild(statusDiv);
+            });
+            
+            // Send SMS notification for status updates
+            if (status === 'PREPARING') {
+                console.log('SMS: Your order is being prepared! Estimated time: 20 minutes.');
+            } else if (status === 'READY') {
+                console.log('SMS: Your order is ready for pickup! Please collect from the counter.');
+            }
+            
+            // Show mark completed button when order is ready
+            const markCompletedBtn = document.getElementById('markCompletedBtn');
+            if (status === 'READY') {
+                markCompletedBtn.classList.remove('hidden');
+            } else {
+                markCompletedBtn.classList.add('hidden');
+            }
+            
+            // If order is completed, show feedback form
+            if (status === 'COMPLETED') {
+                setTimeout(() => {
+                    showFeedbackForm();
+                }, 2000);
+            }
+        }
+
+        let timerInterval;
+        function startTimer(order) {
+            const orderTime = new Date(order.orderTime);
+            const estimatedDelivery = new Date(orderTime.getTime() + (order.estimatedTimeMinutes * 60000));
+            
+            timerInterval = setInterval(() => {
+                const now = new Date();
+                const timeLeft = estimatedDelivery - now;
+                
+                if (timeLeft <= 0) {
+                    document.getElementById('orderTimer').textContent = '00:00';
+                    document.getElementById('orderTimer').className = 'text-4xl font-bold text-green-600 mb-4';
+                    clearInterval(timerInterval);
+                    return;
+                }
+                
+                const minutes = Math.floor(timeLeft / 60000);
+                const seconds = Math.floor((timeLeft % 60000) / 1000);
+                document.getElementById('orderTimer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // WebSocket
+        function connectWebSocket() {
+            const socket = new SockJS('http://localhost:8080/ws');
+            stompClient = Stomp.over(socket);
+            
+            stompClient.connect({}, () => {
+                if (currentOrderId) {
+                    stompClient.subscribe(`/topic/order/${currentOrderId}`, (message) => {
+                        const order = JSON.parse(message.body);
+                        updateOrderStatus(order.status);
+                        localStorage.setItem('currentOrderData', JSON.stringify(order));
+                    });
+                }
+            });
+        }
+
+        async function saveCartToBackend() {
+            // Cart saving is optional - app works without backend
+            return;
+        }
+
+        async function loadCartFromBackend() {
+            // Cart loading is optional - app works without backend
+            return;
+        }
+        
+        async function loadUserLoyaltyFromDatabase() {
+            if (!currentUser?.id) return;
+            
+            try {
+                const response = await fetch(`http://localhost:8080/api/users/${currentUser.id}`);
+                if (response.ok) {
+                    const userData = await response.json();
+                    loyaltyPoints = userData.loyaltyPoints || 0;
+                    membershipTier = userData.membershipTier || 'Bronze';
+                    console.log('Loaded from database:', loyaltyPoints, membershipTier);
+                } else {
+                    console.error('Failed to load from database, response:', response.status);
+                    loyaltyPoints = 0;
+                    membershipTier = 'Bronze';
+                }
+            } catch (error) {
+                console.error('Database connection failed:', error);
+                loyaltyPoints = 0;
+                membershipTier = 'Bronze';
+            }
+        }
+        
+        async function syncLoyaltyPointsToBackend() {
+            if (!currentUser?.id) return;
+            
+            try {
+                await fetch(`http://localhost:8080/api/users/${currentUser.id}/loyalty`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        loyaltyPoints: loyaltyPoints
+                    })
+                });
+            } catch (error) {
+                console.log('Backend sync optional - continuing with localStorage');
+            }
+        }
+
+
+        
+        // Add release table functionality
+        function releaseTable() {
+            if (confirm('Are you sure you want to release your table? This will clear your current order.')) {
+                selectedTable = null;
+                currentOrder = [];
+                currentOrderId = null;
+                localStorage.removeItem('selectedTable');
+                localStorage.removeItem('currentOrder');
+                localStorage.removeItem('currentOrderId');
+                localStorage.removeItem('currentOrderData');
+                updateOrderSummary();
+                showPage('tablesPage', 'tablesBtn');
+                loadTables();
+            }
+        }
+        
+        async function loadCurrentOrder() {
+            if (!currentOrderId) return;
+            
+            try {
+                // Try to get fresh order data from backend
+                const response = await fetch(`http://localhost:8080/api/orders/${currentOrderId}`);
+                if (response.ok) {
+                    const order = await response.json();
+                    order.estimatedTimeMinutes = 25;
+                    startOrderTracking(order);
+                } else {
+                    // Fallback to stored order data
+                    const storedOrder = JSON.parse(localStorage.getItem('currentOrderData'));
+                    if (storedOrder) {
+                        startOrderTracking(storedOrder);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading current order:', error);
+                const storedOrder = JSON.parse(localStorage.getItem('currentOrderData'));
+                if (storedOrder) {
+                    startOrderTracking(storedOrder);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

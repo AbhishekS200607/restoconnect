@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Feedback</title>
+</head>
+<body>
+    <h1>Feedback Test</h1>
+    <button onclick="createTestFeedback()">Create Test Feedback</button>
+    <button onclick="checkFeedback()">Check Feedback</button>
+    <div id="result"></div>
+
+    <script>
+        async function createTestFeedback() {
+            try {
+                const response = await fetch('http://localhost:8080/api/feedback', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        rating: 4,
+                        serviceRating: 5,
+                        foodRating: 4,
+                        comment: 'Great service, delicious food!'
+                    })
+                });
+                const result = await response.text();
+                document.getElementById('result').innerHTML = `<h3>Feedback Created:</h3><pre>${result}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+
+        async function checkFeedback() {
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/feedback');
+                const feedback = await response.json();
+                document.getElementById('result').innerHTML = `<h3>All Feedback:</h3><pre>${JSON.stringify(feedback, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
